@@ -1,7 +1,7 @@
 {
- "version": 2,
+ "version": 3,
  "files": {
-  "index.html": "7e565309e93511cacbf3ad3a40eec7175c8da1220f379bed2dfeeef1ef920652",
+  "index.html": "433330dd350d51bde7a0ec15c2b261e1c33dfb7b71670be0120767a46b7a879c",
   "three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
  }
 }

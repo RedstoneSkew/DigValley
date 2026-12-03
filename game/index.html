@@ -78,7 +78,8 @@ button.big small{font:400 13px Barlow,sans-serif;opacity:.85}#bHost{background:v
 #jmsg{color:var(--ink);min-height:1.4em}.note{font-size:13px}
 .ctl{max-height:62vh;overflow:auto;padding-right:4px}.ctl h2{margin-bottom:4px}.ctl table.k{font-size:13px}.ctl table.k td{padding:3px 6px}
 @media (max-width:760px){.sg{grid-template-columns:1fr}.ctl{max-height:none}}
-body:not(.on) .plate,body:not(.on) #pad{display:none!important}
+#upd{top:12px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;z-index:9;white-space:nowrap;border-color:var(--hv)}#upd button{min-height:36px;padding:4px 12px}
+body:not(.on) .plate:not(#upd),body:not(.on) #pad{display:none!important}
 [hidden]{display:none!important}
 #pad{position:fixed;bottom:230px;left:12px;right:12px;z-index:5;display:none;justify-content:space-between;align-items:flex-end;pointer-events:none}
 #pad .g{display:grid;grid-template-columns:repeat(3,50px);gap:6px;pointer-events:auto}
@@ -96,6 +97,7 @@ body:not(.on) .plate,body:not(.on) #pad{display:none!important}
 <div class="plate" id="prompt"></div>
 <div id="cross"></div><div id="lockhint">Click to look around with the mouse</div>
 <div id="toast" class="h"></div>
+<div class="plate" id="upd" hidden><span id="updT">Update ready</span><button id="bUpd">Restart now</button><button class="ghost" id="bUpdL">Later</button></div>
 <div id="tags"></div>
 <div id="pad"><div class="g"><span></span><button data-k="KeyW">▲</button><span></span><button data-k="KeyA">◀</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button></div>
 <div class="g"><button data-k="KeyJ">J</button><button data-k="KeyK">K</button><button data-k="KeyE">E</button><button data-k="KeyN">N</button><button data-k="KeyM">M</button><button data-k="Tab">Tab</button><button data-k="KeyI">I</button><button data-k="KeyC">C</button><button data-k="Space">Jump</button><button data-k="ShiftLeft" data-latch="1">Shift</button><button data-k="Enter">Eng</button><button data-k="Escape">Menu</button></div></div>
@@ -700,7 +702,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 $('#bMenu').onclick=()=>openMenu();$('#bClose').onclick=closeMenu;
 function setRain(on,bc=true){if(bc&&on!==raining){metaDirty=true;if(GR&&canSend)GR.emit('wx',{on}).catch(()=>{})}raining=on;$('#bRain').textContent='Rain: '+(on?'on':'off');rpts.visible=on}
 $('#bRain').onclick=()=>setRain(!raining);$('#bSnd').onclick=()=>setMute(!muted);$('#bMap').onclick=()=>{showMini=!showMini;$('#bMap').textContent='Minimap: '+(showMini?'on':'off')};
-$('#bReset').onclick=()=>{if(mode=='join'){toast('Only the host can start a new map');return}$('#confirm').hidden=false};$('#bMain').onclick=()=>{save(true);skipSave=true;location.reload()};$('#bNo').onclick=()=>{$('#confirm').hidden=true};
+$('#bReset').onclick=()=>{if(mode=='join'){toast('Only the host can start a new map');return}$('#confirm').hidden=false};$('#bMain').onclick=()=>{save(true);skipSave=true;if(DESK&&typeof window.dvnet.restart=='function')window.dvnet.restart();else location.reload()};$('#bNo').onclick=()=>{$('#confirm').hidden=true};
 $('#bYes').onclick=()=>{try{localStorage.removeItem(SK)}catch(e){}skipSave=true;location.reload()};
 
 // ---------- input
@@ -916,7 +918,9 @@ async function boot(){const has=window.claude&&typeof window.claude.use=='functi
   if(user){try{const me=await user.me();if(me&&me.color&&/^#[0-9a-fA-F]{6}$/.test(me.color))myColor=me.color;if(me&&me.name)myNick=String(me.name).slice(0,24)}catch(e){}try{if((await user.can('data.write'))===false)canSend=false}catch(e){}}
   if(DESK){try{const n=localStorage.getItem('dv-nick');if(n)myNick=n.slice(0,24)}catch(e){}$('#nickRow').hidden=false;$('#nick').value=myNick;$('#nick').addEventListener('input',()=>{myNick=$('#nick').value.replace(/[^\w .'-]/g,'').slice(0,24)||'Player';try{localStorage.setItem('dv-nick',myNick)}catch(e){}});
     ['keydown','keyup'].forEach(t=>$('#nick').addEventListener(t,e=>e.stopPropagation()));const c=$('#code');c.maxLength=40;c.placeholder='192.168.1.20';c.style.letterSpacing='0';c.style.textTransform='none';c.style.width='16ch';$('label[for=code]').textContent='Host IP address';
-    $('#bHost').querySelector('small').textContent='Run a server for friends on your network or internet';const qv=new URLSearchParams(location.search),gv=qv.get('v');if(gv){$('#mode').textContent=`Version ${gv.replace(/\D/g,'')}`+(qv.get('u')?' · just updated':'');}$('#netnote').textContent='Multiplayer uses port 7777. Windows may ask to allow Dig Valley through the firewall: click Allow.';
+    $('#bHost').querySelector('small').textContent='Run a server for friends on your network or internet';if(typeof window.dvnet.onUpdate=='function'){window.dvnet.onUpdate(v=>{if(!started){skipSave=true;window.dvnet.restart();return}$('#updT').textContent=`Version ${v|0} is ready`+(mode=='host'?' (restarting ends the game you are hosting)':'');$('#upd').hidden=false});
+      $('#bUpd').onclick=()=>{save(true);skipSave=true;window.dvnet.restart()};$('#bUpdL').onclick=()=>{$('#upd').hidden=true}}
+    const qv=new URLSearchParams(location.search),gv=qv.get('v');if(gv){const vt=document.createElement('p');vt.className='note';vt.textContent=`Version ${gv.replace(/\D/g,'')}`+(qv.get('u')?' · just updated':'');$('#netnote').after(vt);if(qv.get('u'))setTimeout(()=>toast(`Updated to version ${gv.replace(/\D/g,'')}`),300)}$('#netnote').textContent='Multiplayer uses port 7777. Windows may ask to allow Dig Valley through the firewall: click Allow.';
     $('#bJoin').addEventListener('click',()=>{clearInterval(gamesIv);gamesIv=setInterval(()=>{if($('#joinPane').hidden)clearInterval(gamesIv);else renderGames()},2000)})}
   else if(room){ROOM.onPeers(()=>{if(!$('#joinPane').hidden)renderGames()});$('#netnote').textContent=canSend?'':'Your access is view-only: in a game you can look around, but your digging stays on your screen.'}
   else $('#netnote').textContent='Host game and Join game need this page opened while signed in to Claude, from a link the owner shared with you. Single player works anywhere.';
