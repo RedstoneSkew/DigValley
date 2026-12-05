@@ -1,7 +1,8 @@
 {
- "version": 14,
+ "version": 15,
  "files": {
-  "index.html": "d92cf07714468767e2dd1b8876c376139622458ab4260fa968d2ceb8f49501b9",
-  "three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+  "index.html": "51dba5259af6e23b2038248c16be269d298a93591eb011b81734c0bf8087c0f6",
+  "three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+  "mqtt.min.js": "75edc7f9be6a86d5ed6e6dcb76037df682b289fa5db2cd2d927a61608f95b546"
  }
 }
