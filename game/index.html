@@ -94,6 +94,19 @@ body:not(.on) .plate:not(#upd),body:not(.on) #pad{display:none!important}
 #pad button{min-height:46px;padding:0;font-size:15px;opacity:.85;touch-action:none}#pad button.on{background:var(--or)}
 @media (pointer:coarse){#pad{display:flex}#mini{display:none}}
 @media (max-width:760px){#plist .pr{display:none}#helpw{width:230px;font-size:12.5px}#helpw.min .kr{display:none}#mini{width:150px;height:150px}#mini canvas{width:138px;height:138px}#speedo{width:200px;grid-template-columns:90px 1fr}#speedo svg{width:90px;height:90px}#spd{font-size:26px}#wx{display:none}.logo{display:none}}
+#start{background:linear-gradient(90deg,rgba(14,12,10,.86) 0%,rgba(14,12,10,.55) 48%,rgba(14,12,10,.08) 100%);place-items:center start;padding-left:4vw}
+#start .card{background:rgba(31,29,26,.84);backdrop-filter:blur(6px);animation:dvIn .7s ease-out}@keyframes dvIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.tagl{font:600 19px Barlow,sans-serif;opacity:.85;margin-top:6px}
+#fpsC{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:30;font:700 13px Barlow,sans-serif;background:rgba(0,0,0,.55);color:#9f9;padding:2px 8px;border-radius:6px;pointer-events:none}
+#achPop{position:fixed;left:50%;bottom:-120px;transform:translateX(-50%);z-index:40;display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#2a2620,#1b1916);border:2px solid #ffc21a;border-radius:12px;padding:10px 18px 10px 12px;box-shadow:0 6px 0 #000,0 0 30px rgba(255,194,26,.35);transition:bottom .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none;min-width:300px}
+#achPop.show{bottom:28px}#achPop i{font-style:normal;font-size:34px;color:#ffc21a;text-shadow:0 0 12px rgba(255,194,26,.7)}#achPop small{display:block;font:800 11px Barlow,sans-serif;letter-spacing:.12em;color:#ffc21a}#achPop b{display:block;font:800 22px "Barlow Condensed",sans-serif}#achPop span{font-size:13px;opacity:.85}
+#banner{position:fixed;left:0;right:0;top:28%;z-index:39;text-align:center;pointer-events:none;opacity:0}#banner b{display:block;font:800 clamp(40px,7vw,78px)/1 "Barlow Condensed",sans-serif;color:#ffc21a;transform:skew(-6deg);text-shadow:0 4px 0 #000}#banner span{font:700 22px Barlow,sans-serif;text-shadow:0 2px 0 #000}
+#banner.show{animation:dvBan 3.6s ease-out}@keyframes dvBan{0%{opacity:0;transform:scale(1.25)}10%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+#tut{top:12px;left:50%;transform:translateX(-50%);width:min(420px,40vw);padding:10px 14px;z-index:20}#tut .tn{font:800 11px Barlow,sans-serif;letter-spacing:.14em;color:#ffc21a}#tut b{display:block;font:800 22px "Barlow Condensed",sans-serif;margin:2px 0}#tut p{margin:0 0 8px;font-size:14px}#tut i{display:block;height:5px;background:#3a362f;border-radius:3px;overflow:hidden}#tut s{display:block;height:100%;background:#ffc21a;transition:width .4s}#tut button{margin-top:8px;font-size:12px;padding:3px 10px;min-height:0}
+.gsb{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0}.gsb section{background:#1d1b18;border:1px solid var(--line);border-radius:10px;padding:12px}.gsb h3{margin:0 0 8px;font:800 20px "Barlow Condensed",sans-serif;color:var(--hv)}.gsb label{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}.gsb label input[type=range]{flex:1;min-width:110px}.gsb select{padding:6px;border-radius:8px;background:#2a2723;color:inherit;border:1px solid var(--line)}.gsb small{display:block;opacity:.7;margin:6px 0}.gsb .ck input{width:18px;height:18px}.gsb button{margin-top:6px}
+.crk{display:flex;justify-content:space-between;gap:16px;align-items:center;background:linear-gradient(135deg,#2c2820,#1d1b18);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.crt{font-size:42px;color:var(--hv);line-height:1}.cbar{height:8px;background:#3a362f;border-radius:4px;margin-top:8px;overflow:hidden}.cbar s{display:block;height:100%;background:#ffc21a}.cach{text-align:center;font:800 40px "Barlow Condensed",sans-serif;color:#ffc21a}.cach span{display:block;font:600 13px Barlow,sans-serif;color:#ddd}
+.cstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}.cs{background:#1d1b18;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.cs b{display:block;font:800 24px "Barlow Condensed",sans-serif}.cs span{font-size:12px;opacity:.75}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.ca{display:flex;gap:10px;align-items:center;background:#1d1b18;border:1px solid var(--line);border-radius:10px;padding:8px 10px;opacity:.5}.ca.on{opacity:1;border-color:#ffc21a}.ca i{font-style:normal;font-size:24px;color:#ffc21a}.ca b{display:block}.ca span{font-size:12px;opacity:.8}
 </style></head><body>
 <canvas id="c"></canvas>
 <div class="plate" id="helpw"></div>
@@ -107,7 +120,7 @@ body:not(.on) .plate:not(#upd),body:not(.on) #pad{display:none!important}
 <div id="vname" class="h">On foot</div><div id="spd" class="h">0 <small>km/h</small></div><div class="tags"><i id="tEng">ENGINE</i><i id="tLit">LIGHTS</i><i id="tCam">CAB</i></div><div id="fill"></div></div>
 <div class="plate" id="prompt"></div>
 <div id="cross"></div><div id="lockhint">Click to look around with the mouse</div>
-<div id="toast" class="h"></div>
+<div id="toast" class="h"></div><div id="fpsC" hidden>-- FPS</div><div id="achPop"><i>★</i><div><small>ACHIEVEMENT UNLOCKED</small><b></b><span></span></div></div><div id="banner"><b></b><span></span></div><div class="plate" id="tut" hidden><div class="tn"></div><b></b><p></p><i><s></s></i><button class="ghost" id="tutSkip">Skip tutorial</button></div>
 <div class="plate" id="upd" hidden><span id="updT">Update ready</span><button id="bUpd">Update now</button><button class="ghost" id="bUpdL">Not now</button></div>
 <div id="tags"></div>
 <div id="pad"><div class="g"><span></span><button data-k="KeyW">▲</button><span></span><button data-k="KeyA">◀</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button></div>
@@ -116,7 +129,7 @@ body:not(.on) .plate:not(#upd),body:not(.on) #pad{display:none!important}
 <div class="ov" id="modsOv" hidden style="z-index:60"><div class="card wide"><h1 style="margin-bottom:10px">MODHUB</h1><div id="mhHome"></div><div class="row" style="margin-top:12px"><button id="bModsBack">Back to the main menu</button></div></div></div>
 <div class="ov" id="start"><div class="card wide">
 <h1>DIG VALLEY</h1>
-<div class="stripe"></div>
+<div class="tagl">Build an earthworks empire from one muddy valley.</div><div class="stripe"></div>
 <div class="sg"><div>
 <p>A dirt-moving simulator with Farming Simulator-style controls. Dig, push and haul layered soil, clay and gravel, finish contracts for cash, and buy more machines.</p>
 <div id="mainBtns" class="col"><button id="bSolo" class="big">Single player<small>Your own valley, saved in this browser</small></button><button id="bHost" class="big">Host game<small>Open your valley to friends with a game code</small></button><button id="bJoin" class="big">Join game<small>Play in a friend's valley</small></button><button id="bMods" class="big">ModHub<small>20,000 paint, engine, tire and bucket mods</small></button></div>
@@ -131,11 +144,11 @@ body:not(.on) .plate:not(#upd),body:not(.on) #pad{display:none!important}
 <div class="ov" id="ended" hidden><div class="card"><h2>The host left</h2><p>The game ended because the host closed it. Your cash and machines are saved.</p><div class="row"><button id="bEnded">Back to the main menu</button></div></div></div>
 
 <div class="ov" id="menu" hidden><div class="card">
-<div class="tabs" role="tablist"><button data-t="tC" class="on">Contracts</button><button data-t="tS">Shop</button><button data-t="tM">ModHub</button><button data-t="tG">Settings</button><button data-t="tK">Controls</button></div>
+<div class="tabs" role="tablist"><button data-t="tC" class="on">Contracts</button><button data-t="tS">Shop</button><button data-t="tM">ModHub</button><button data-t="tG">Settings</button><button data-t="tK">Controls</button><button data-t="tCar">Career</button></div>
 <div id="tC"></div>
 <div id="tS" hidden><div class="shop" id="shop"></div></div><div id="tM" hidden><div id="mh"></div></div>
 <div id="tG" hidden><div class="row" style="margin-top:0"><button class="ghost" id="bTime">Skip to night</button><label class="vol" for="volR">Volume <input type="range" id="volR" min="0" max="100" step="1" value="80"><b id="volV">80%</b></label><button class="ghost" id="bMap">Minimap: on</button><button class="ghost" id="bSave">Save game</button><button class="ghost" id="bReset">New map</button><button class="ghost" id="bMain">Main menu</button></div><p id="gameInfo"></p><p>Your progress autosaves every 30 seconds and when you leave.</p></div>
-<div id="tK" hidden></div>
+<div id="tK" hidden></div><div id="tCar" hidden></div>
 <div class="row"><button id="bClose">Back to work</button></div>
 </div></div>
 
@@ -1151,7 +1164,7 @@ const qTag=document.createElement('div');qTag.className='tag';qTag.style.backgro
 function checkJobs(){if(cur=='pickup')XCP.forEach(([a,b],k)=>{if(!done['cp'+k]&&!jobLocked(JOBS.find(j=>j.id=='ranch'))&&Math.hypot(V.pickup.x-a,V.pickup.z-b)<5){done['cp'+k]=1;toast(`Inspection flag ${k+1} of 3`)}});let grew=false;
   for(const j of JOBS){const lk=jobLocked(j),ms=lk?[]:jobMissing(j),el=$('#j-'+j.id),nd=el.querySelector('.need');const p=lk||ms.length?0:cl(j.p(),0,1);el.querySelector('i').style.width=(done[j.id]?100:p*100)+'%';
     nd.textContent=done[j.id]?'':lk?`Locked: finish ${j.stage-stageNow()} more contract${j.stage-stageNow()>1?'s':''} to grow the map`:ms.length?`Needs: ${ms.map(k=>NAMES[k]).join(' + ')} (Valley Dealer)`:'';el.classList.toggle('locked',lk);
-    if(p>=.999&&!done[j.id]){done[j.id]=1;xpAdd(j.pay/8);money+=Math.round(j.pay*(1+modPay()));toast(`Contract done! +$${Math.round(j.pay*(1+modPay()))}`);grew=true}el.classList.toggle('done',!!done[j.id])}
+    if(p>=.999&&!done[j.id]){done[j.id]=1;ST('jobs');xpAdd(j.pay/8);money+=Math.round(j.pay*(1+modPay()));toast(`Contract done! +$${Math.round(j.pay*(1+modPay()))}`);grew=true}el.classList.toggle('done',!!done[j.id])}
   if(grew)setLand(true);offersCheck()}
 
 // ---------- XP + levels
@@ -1175,7 +1188,7 @@ function acceptOffer(o){if(OFF.filter(x=>x.acc).length>=2){toast('You can only t
   o.ttl=Math.max(o.ttl,1800);o.p=0;offMark(o,true);toast('Job accepted! Follow the arrow at the top right');drawOffers();drawJobsHud()}
 function dropOffer(o){if(o.acc)offMark(o,false);OFF=OFF.filter(x=>x!==o);drawOffers();drawJobsHud()}
 function offersCheck(){const now=performance.now(),dt=Math.min(5,(now-offLast)/1000);offLast=now;if(!started)return;let ch=false;
-  for(const o of OFF.slice()){o.ttl-=dt;if(o.acc){const p2=offProg(o);o.p=p2;if(p2>=.999){const pay=Math.round(o.pay*(1+modPay()));money+=pay;toast(`Job offer done! +$${pay}`);xpAdd(o.pay/8);dropOffer(o);ch=true;continue}}
+  for(const o of OFF.slice()){o.ttl-=dt;if(o.acc){const p2=offProg(o);o.p=p2;if(p2>=.999){ST('jobs');const pay=Math.round(o.pay*(1+modPay()));money+=pay;toast(`Job offer done! +$${pay}`);xpAdd(o.pay/8);dropOffer(o);ch=true;continue}}
     if(o.ttl<=0){if(o.acc)toast('A job offer ran out of time');dropOffer(o);ch=true}}
   offT-=dt;if(OFF.filter(o=>!o.acc).length<3&&offT<=0){const n0=OFF.length;newOffer();if(OFF.length>n0){ch=true;if(offFirst)offFirst--;else toast('New job offer! Press Esc → Contracts to see it');offT=OFF.filter(o=>!o.acc).length<3&&offFirst?0:40+Math.random()*50}else offT=2}drawJobsHud();if(ch||!$('#tC').hidden)drawOffers()}
 
@@ -1359,7 +1372,7 @@ function beginFall(t,dx,dz){const D=TD[t.k],s=t.s,hb=treeTop(t);t.st=1;t.dx=dx;t
   t.segs=[];const L=(D.B-D.h0)/D.K;for(let i=0;i<D.K;i++){const m=new T.Mesh(D.lg[i],D.lm);m.position.y=i*L+L/2;m.castShadow=true;F.add(m);t.segs.push(m)}t.bd=0;
   scene.add(F);t.F=F;mkStump(t);t.ax=new T.Vector3(dz,0,-dx).normalize();const Lw=D.H*s,Dd=Lw*.55,gh=hAt(t.x+dx*Dd,t.z+dz*Dd)-hb;t.tg=Math.min(1.66,Math.atan2(Dd,D.h0*s-gh+.22*s));
   t.wh=whooshStart();sndCreak(t.x,t.z,1,1.6);setTimeout(()=>sndSnap(t.x,t.z,.6),250)}
-function fell(t,dx,dz){beginFall(t,dx,dz);earn(15,'timber');if(netLocal)netTree(t)}
+function fell(t,dx,dz){beginFall(t,dx,dz);ST('trees');earn(15,'timber');if(netLocal)netTree(t)}
 function treeImpact(t,w){const D=TD[t.k],L=D.H*t.s;_cp.set(t.dx,0,t.dz);const cx=t.x+t.dx*L*.6,cz=t.z+t.dz*L*.6,gy=hAt(cx,cz);sndImpact(cx,cz,w*.5*Math.min(1.4,t.s),true);if(t.bn==0)setTimeout(()=>sndSnap(cx,cz,.8),60);
   emit(cx,gy+.6,cz,D.leaf,t.bn?3:14,1.1,.5,L*.45);emit(cx,gy+.3,cz,DUST,t.bn?2:7,1.8,.4,L*.5);chunks(cx,gy+.5,cz,0,0,C('#4a3626'),t.bn?3:12);chunks(cx,gy+.5,cz,0,0,D.leaf,t.bn?2:10);
   t.shk=1;const d=Math.hypot(cx-P.x,cz-P.z);if(d<35)CAMSH=Math.max(CAMSH,(1-d/35)*.18*w)}
@@ -1371,7 +1384,7 @@ function buckMark(t){if(t.mark){t.F.remove(t.mark);t.mark=null}if(!t.segs||!t.se
 function cutPoint(t){const D=TD[t.k],L=(D.B-D.h0)/D.K;return t.F.localToWorld(_cp.set(0,t.segs[0].position.y+L/2,0))}
 function detachSeg(t,mine){const m=t.segs.shift();if(!m)return;t.bd++;const D=TD[t.k];t.F.updateMatrixWorld();scene.attach(m);const ax=new T.Vector3(0,1,0).applyQuaternion(m.quaternion);
   LOGS.push({m,r:D.r(D.h0)*t.s*.95,vy:0,rv:(Math.random()<.5?-1:1)*(.4+Math.random()*1.1),ax,t:0});sndThunk(m.position.x,m.position.z,.8);chunks(m.position.x,m.position.y,m.position.z,0,0,D.chip,8,.4);
-  if(mine){wood++;xpAdd(1);if(netLocal)netBuck(t)}t.drop=1;if(!t.segs.length)crownGone(t);else buckMark(t)}
+  if(mine){wood++;ST('logs');xpAdd(1);if(netLocal)netBuck(t)}t.drop=1;if(!t.segs.length)crownGone(t);else buckMark(t)}
 function crownGone(t){const D=TD[t.k],L=D.H*t.s;if(t.mark){t.F.remove(t.mark);t.mark=null}const cx=t.x+t.dx*L*.6,cz=t.z+t.dz*L*.6,gy=hAt(cx,cz);emit(cx,gy+.5,cz,D.leaf,16,1.2,.5,L*.5);chunks(cx,gy+.5,cz,0,0,C('#4a3626'),14);sndRustle(cx,cz,1,1.1);sndSnap(cx,cz,.7);setTimeout(()=>sndSnap(cx,cz,.5),180);t.gone=0}
 function lieStep(t,dt){t.lt+=dt;if(t.shk>0){t.shk=Math.max(0,t.shk-dt*2.5);t.F.quaternion.setFromAxisAngle(t.ax,t.th+Math.sin(t.lt*28)*.012*t.shk)}
   while(t.bq>t.bd&&t.segs.length)detachSeg(t,false);
@@ -1421,7 +1434,7 @@ function plantTree(x,z,gr){const k=(Math.random()*TG.length)|0,g=new T.Mesh(TG[k
 function growSet(t){const k=t.g.userData.s*(.12+.88*Math.min(1,t.gr));t.g.scale.set(k,k,k)}
 function plantSapling(){if(cur){toast('Get out of the machine to plant');return}if(saplings<=0){toast('No saplings. Cutting trees sometimes gives you one (25% chance)');return}if(mode=='join'){toast('Planting works in your own valley (single player or hosting)');return}
   const x=P.x+Math.sin(P.yaw)*1.6,z=P.z+Math.cos(P.yaw)*1.6,ci=cellAt(x,z);if(x<2||z<2||x>LAND-2||z>LAND-2||water[ci]>.05||inShop(x,z)||Math.hypot(x-YARD.x,z-YARD.z)<9||trees.some(t=>t.st==0&&Math.hypot(t.x-x,t.z-z)<2.2)||HOUSES.some(h=>Math.hypot(h.x-x,h.z-z)<6)){toast('Can\'t plant here. Find open ground');return}
-  saplings--;plantTree(x,z,0);grass[ci]=0;tuftDirty=true;emit(x,hAt(x,z)+.2,z,MUD,4,.3,1,.4);toast(`Sapling planted. It grows into a tree in ${GROW/60|0} minutes`);xpAdd(2);drawInv()}
+  saplings--;ST('saplings');plantTree(x,z,0);grass[ci]=0;tuftDirty=true;emit(x,hAt(x,z)+.2,z,MUD,4,.3,1,.4);toast(`Sapling planted. It grows into a tree in ${GROW/60|0} minutes`);xpAdd(2);drawInv()}
 let growT=0;function growStep(dt){growT+=dt;if(growT<1)return;for(const t of trees)if(t.pl&&t.st==0&&t.gr<1){t.gr=Math.min(1,t.gr+growT/GROW);growSet(t)}growT=0}
 function drawInv(){const e=$('#inv');if(!e)return;const sh=wood>0||saplings>0||SAW.on;e.hidden=!sh;e.textContent=`Logs ${wood} · Saplings ${saplings}${SAW.on?' · Chainsaw':''}`}
 
@@ -1464,7 +1477,7 @@ function npcSpawn(){const a=Math.random()*6.28,me=cur?V[cur]:P;let x=cl(me.x+Mat
 function npcStep(dt){if(!started||paused)return;if(mode=='join'){return}
   if(!npc&&!REQ){npcT-=dt;if(npcT<=0)npcSpawn();return}
   if(REQ&&REQ.h&&REQ.h.building){const h=REQ.h;h.prog=Math.min(1,h.prog+dt/14);setProg(h);if(Math.random()<dt*3)sfx('clank');if(Math.random()<dt*4)emit(h.x+(Math.random()-.5)*5,h.y+.4,h.z+(Math.random()-.5)*4,DUST,1,.6,.6,1);
-    if(h.prog>=1){h.building=false;h.res.g.visible=true;placeRes(h);money+=Math.round(h.pay*(1+modPay()));xpAdd(h.pay/6);toast(`${h.name} moved into the new house! +$${Math.round(h.pay*(1+modPay()))}`);sfx('click');if(npc){scene.remove(npc.H.g);npc=null}REQ=null;npcT=300+Math.random()*900;drawReq()}}
+    if(h.prog>=1){h.building=false;ST('houses');h.res.g.visible=true;placeRes(h);money+=Math.round(h.pay*(1+modPay()));xpAdd(h.pay/6);toast(`${h.name} moved into the new house! +$${Math.round(h.pay*(1+modPay()))}`);sfx('click');if(npc){scene.remove(npc.H.g);npc=null}REQ=null;npcT=300+Math.random()*900;drawReq()}}
   if(!npc)return;const H2=npc.H,me=cur?V[cur]:P,dx=me.x-npc.x,dz=me.z-npc.z,d=Math.hypot(dx,dz);
   if(npc.st=='walk'){const tgtD=cur?5:2.6;if(d>tgtD){const sp=Math.min(1.7,d);npc.x+=dx/d*sp*dt;npc.z+=dz/d*sp*dt;npc.yaw=Math.atan2(dx,dz);npc.ph+=dt*sp*2.6;H2.pose('walk',npc.ph,.85)}else{npc.st='ask';npc.yaw=Math.atan2(dx,dz);H2.pose('stand');npcAsk()}if(d>70){scene.remove(H2.g);npc=null;npcT=60;return}}
   else if(npc.st=='ask'){npc.yaw=Math.atan2(dx,dz);if(d>14){npcPanel.hidden=true;npc.st='walk'}}
@@ -1511,7 +1524,7 @@ function drawHelp(){const[t,rows]=HELP[cur||'foot'];$('#helpw').innerHTML=`<div 
 const menuOpen=()=>!$('#menu').hidden;
 function openMenu(tab){$('#menu').hidden=false;paused=true;if(document.exitPointerLock&&locked)document.exitPointerLock();showTab(tab||'tC');drawShop();checkJobs()}
 function closeMenu(){$('#menu').hidden=true;paused=false;requestLock()}
-function showTab(t){if(t=='tK')setTimeout(drawKeys,0);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));['tC','tS','tM','tG','tK'].forEach(x=>$('#'+x).hidden=x!=t);if(t=='tM')drawMods()}
+function showTab(t){if(t=='tK')setTimeout(drawKeys,0);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));['tC','tS','tM','tG','tK','tCar'].forEach(x=>$('#'+x).hidden=x!=t);if(t=='tM')drawMods();if(t=='tCar')drawCareer()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.t)});
 $('#bMenu').onclick=()=>openMenu();$('#bClose').onclick=closeMenu;
 function setRain(on,bc=true){if(bc&&on!==raining){metaDirty=true;if(GR&&canSend)GR.emit('wx',{on}).catch(()=>{})}raining=on;rpts.visible=on}
@@ -1551,7 +1564,7 @@ addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','Ar
 addEventListener('keyup',e=>{const c=mapCode(e.code);if(c)keys[c]=false});addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(b.dataset.latch){keys[k]=!keys[k];b.classList.toggle('on',keys[k]);return}keys[k]=true;press(k)});['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>{if(!b.dataset.latch)keys[k]=false}))});
 let camYaw=0,camPitch=.38,camDist=14,lastX=null,lastY=null;
-function look(dx,dy){if(!cur){P.yaw-=dx*.0025;P.pitch=cl(P.pitch-dy*.0025,-1.45,1.45)}else if(camMode=='in'){lookYaw-=dx*.0025;lookPitch=cl(lookPitch-dy*.0025,-1.2,1.1)}else{camYaw-=dx*.005;camPitch=cl(camPitch+dy*.004,.05,1.35)}}
+function look(dx,dy){dx*=GS.sens;dy*=GS.sens*(GS.inv?-1:1);if(!cur){P.yaw-=dx*.0025;P.pitch=cl(P.pitch-dy*.0025,-1.45,1.45)}else if(camMode=='in'){lookYaw-=dx*.0025;lookPitch=cl(lookPitch-dy*.0025,-1.2,1.1)}else{camYaw-=dx*.005;camPitch=cl(camPitch+dy*.004,.05,1.35)}}
 cv.addEventListener('pointerdown',e=>{lastX=e.clientX;lastY=e.clientY;if(started&&!locked&&!menuOpen()&&e.pointerType=='mouse')requestLock()});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('pointermove',e=>{let dx,dy;if(locked){dx=e.movementX||0;dy=e.movementY||0}else{if(lastX==null){lastX=e.clientX;lastY=e.clientY;return}dx=e.clientX-lastX;dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY}
@@ -1719,7 +1732,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function msg(t){$('#jmsg').textContent=t}
 function busy(on){['bSolo','bHost','bJoin','bJoinGo'].forEach(i=>{$('#'+i).disabled=on||((i=='bHost'||i=='bJoin'||i=='bJoinGo')&&!ROOM&&!DESK)})}
 function randCode(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ';let s='';for(let k=0;k<4;k++)s+=L[Math.random()*L.length|0];return s}
-function startGame(){started=true;document.body.classList.add('on');$('#start').hidden=true;initAudio();if(AC&&AC.state=='suspended')AC.resume();requestLock();drawHelp();updPlayers();
+function startGame(){setTimeout(tutStart,1200);started=true;document.body.classList.add('on');$('#start').hidden=true;initAudio();if(AC&&AC.state=='suspended')AC.resume();requestLock();drawHelp();updPlayers();
   $('#gameInfo').textContent=mode=='host'&&DESK?`You're hosting on ${deskIps.join(' or ')||'this PC'} (port 7777). Friends on your Wi-Fi click your game in Join game. Over the internet, forward TCP port 7777 on your router or use a LAN VPN like Radmin VPN, ZeroTier or Tailscale, then they type your address.`:mode=='host'?`You're hosting. Game code: ${gcode}. Friends pick Join game and enter it, or click your game in their list.`:mode=='join'?`You're in game ${gcode}. The host's valley is saved on their side.`:'Single player. Your valley is saved in this browser.'}
 function playSolo(){busy(true);mode='solo';loadSolo();finishWorld();startGame()}
 
@@ -1781,7 +1794,7 @@ function applyUpdate(){clearInterval(updIv);updIv=null;$('#updT').textContent='S
   try{if(mode!='join')save(true);else savePersonal&&savePersonal()}catch(e){}try{if(pick)sessionStorage.setItem('dv-pick',JSON.stringify(pick))}catch(e){}
   try{if(GR&&mode=='host'&&!String(gcode).startsWith('online:'))GR.leave()}catch(e){}skipSave=true;setTimeout(()=>{if(DESK&&window.dvnet.restart)window.dvnet.restart();else location.reload()},150)}
 async function autoJoin(code,pass,tries){await joinGame(code,pass);if(mode!=='join'&&tries>0){msg('Waiting for the host to finish updating…');setTimeout(()=>autoJoin(code,pass,tries-1),5000)}}
-async function hostGame(){if(DESK&&hasRelay()&&hostOnline){busy(true);msg('Putting your valley online…');const gid=/^[A-Z]{6}$/.test(hostGid)?hostGid:genGid();hostGid=gid;try{GR=await relayRoom(gid,hostCode,true)}catch(e){GR=null;msg('Could not reach the online server. Check your internet, or untick "List my valley online" to host on your Wi-Fi only.');busy(false);return}
+async function hostGame(){ST('hosted');if(DESK&&hasRelay()&&hostOnline){busy(true);msg('Putting your valley online…');const gid=/^[A-Z]{6}$/.test(hostGid)?hostGid:genGid();hostGid=gid;try{GR=await relayRoom(gid,hostCode,true)}catch(e){GR=null;msg('Could not reach the online server. Check your internet, or untick "List my valley online" to host on your Wi-Fi only.');busy(false);return}
     loadSolo();mode='host';gcode='online:'+gid;online=true;wireGame();GR.presence({role:'host',c:myColor,nm:myNick}).catch(()=>{});finishWorld();startGame();toast('Your valley is online!');onlinePanel(gid);addEventListener('beforeunload',()=>{try{GR&&GR.leave()}catch(e){}});return}
   if(DESK){busy(true);msg('Starting your server…');let info;try{info=await window.dvnet.host({port:7777,code:hostCode})}catch(e){msg('Could not open port 7777. Close any other Dig Valley that is hosting and try again.');busy(false);return}
     try{GR=await netRoom('ws://127.0.0.1:7777')}catch(e){GR=null;msg('The server started but could not be reached.');busy(false);return}
@@ -1899,7 +1912,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;fr++;
     tv.set(v.x+Math.sin(a)*dist*Math.cos(camPitch),v.y+1.6+dist*Math.sin(camPitch),v.z+Math.cos(a)*dist*Math.cos(camPitch));cam.position.lerp(tv,1-Math.exp(-dt*6));
     cam.position.y=Math.max(cam.position.y,hAt(cam.position.x,cam.position.z)+1.2);cam.lookAt(v.x,v.y+1.6,v.z);if(shake>0){shake=Math.max(0,shake-dt);cam.position.y+=(Math.random()-.5)*shake;cam.position.x+=(Math.random()-.5)*shake}}
   sky.position.copy(cam.position);const fc=started?(v||P):{x:64,z:64};if(started&&!paused)dayStep(dt);else if(!started)dayStep(0);skyU.tm.value+=dt;sun.position.set(fc.x+LD.x*80,Math.max(4,LD.y*80),fc.z+LD.z*80);sun.target.position.set(fc.x,0,fc.z);
-  const rt=WXS[WX.s].sky;skyU.rain.value+=(rt-skyU.rain.value)*Math.min(1,dt*.15);if(run)weatherStep(dt);scene.fog.color.copy(DN.fog[0]).lerp(DN.fog[1],TW*.7).lerp(DN.fog[2],NT).lerp(FOGR.clone().multiplyScalar(1-NT*.85),skyU.rain.value*(1-NT*.5));{const up=cl(SUN.y*4,0,1);sun.intensity=NT>.5?.8*(1-skyU.rain.value*.6):(2.6*up+.1)*(1-skyU.rain.value*.73);sun.color.setRGB(1,.94-.3*TW,.85-.5*TW);if(NT>.5)sun.color.setRGB(.62,.72,1)}hemi.intensity=(.85-.2*skyU.rain.value)*(1-NT*.55);hemi.color.setRGB(.81-.45*NT,.89-.4*NT,1-.2*NT);if(WX.flash>0){hemi.intensity+=WX.flash*2.5;hemi.color.setRGB(.9,.95,1)}ren.toneMappingExposure=1.05+NT*.35;scene.fog.far=175-80*skyU.rain.value;
+  const rt=WXS[WX.s].sky;skyU.rain.value+=(rt-skyU.rain.value)*Math.min(1,dt*.15);if(run)weatherStep(dt);scene.fog.color.copy(DN.fog[0]).lerp(DN.fog[1],TW*.7).lerp(DN.fog[2],NT).lerp(FOGR.clone().multiplyScalar(1-NT*.85),skyU.rain.value*(1-NT*.5));{const up=cl(SUN.y*4,0,1);sun.intensity=NT>.5?.8*(1-skyU.rain.value*.6):(2.6*up+.1)*(1-skyU.rain.value*.73);sun.color.setRGB(1,.94-.3*TW,.85-.5*TW);if(NT>.5)sun.color.setRGB(.62,.72,1)}hemi.intensity=(.85-.2*skyU.rain.value)*(1-NT*.55);hemi.color.setRGB(.81-.45*NT,.89-.4*NT,1-.2*NT);if(WX.flash>0){hemi.intensity+=WX.flash*2.5;hemi.color.setRGB(.9,.95,1)}ren.toneMappingExposure=1.05+NT*.35;scene.fog.far=(175-80*skyU.rain.value)*DRAWF;
   if(raining){const cx=cam.position.x,cy=cam.position.y,cz=cam.position.z,cov=rainCovers();for(let i=0;i<RP;i++){const j=i*3;rbase[j+1]-=dt*26;if(rbase[j+1]<-15)rbase[j+1]+=30;rpos[j]=rbase[j];rpos[j+2]=rbase[j+2];
     const wx=cx+rbase[j],wy=cy+rbase[j+1],wz=cz+rbase[j+2];let hid=false;for(const c of cov){if(wy<c.y&&Math.abs(wx-c.x)<c.hw&&Math.abs(wz-c.z)<c.hd&&(c.yaw==null||true)){if(c.yaw!=null){const dx=wx-c.x,dz=wz-c.z,lx=dx*Math.cos(c.yaw)-dz*Math.sin(c.yaw),lz=dx*Math.sin(c.yaw)+dz*Math.cos(c.yaw);if(Math.abs(lx)>c.lw||Math.abs(lz)>c.ld)continue}hid=true;break}}rpos[j+1]=hid?-5000:rbase[j+1]}
     rgeo.attributes.position.needsUpdate=true;rpts.position.copy(cam.position)}
@@ -1907,8 +1920,111 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;fr++;
   JOBS.forEach((j,n)=>{if(!j.at||jobLocked(j)){tagEls[n].style.display='none';return}proj(tagEls[n],j.at[0],j.at[1],3,started);tagEls[n].classList.toggle('ok',!!done[j.id])});proj(qTag,QUARRY.x,QUARRY.z,2.5,started);if(fr%10==0){drawJobsHud();drawReq()}if(run){sawStep(dt);growStep(dt);npcStep(dt)}else sawQuiet();TU.t.value+=dt;TU.w.value+=((WINDS[WX.s]||.4)-TU.w.value)*Math.min(1,dt*.15);placeStep(dt);if(fr%15==0){HSM.glass.emissiveIntensity=NT*1.4}if(bigMapOpen()&&fr%15==0)drawBigMap();for(const o of OFF){const t=offTags.get(o.id);if(t){const tx=`${OTN[o.tp]} · ${Math.round((o.p||0)*100)}% · $${o.pay}`;if(t.textContent!==tx)t.textContent=tx;proj(t,(o.x0+o.x1)/2,(o.z0+o.z1)/2,3,started)}}proj(shopTag,SB.x,SB.z,7.5,started&&!inShop(P.x,P.z));if(fr%60==1)shopFloor();if(!cur&&fr%2==0){const c=shopB.clerk;c.g.rotation.y=Math.atan2(P.x-(SB.x+1.4),P.z-(SB.z-SB.hd+.75))*(inShop(P.x,P.z)?1:0)}
   hud();mt2+=dt;if(mt2>3){mt2=0;drawMapImg()}if(showMini&&!isTouch&&fr%2==0)drawMini();
   if(toastT>0){toastT-=dt;if(toastT<=0)$('#toast').style.opacity=0}
-  let shk=null;if(CAMSH>.001&&started){shk=cam.position.clone();const a=CAMSH;cam.position.x+=(Math.random()-.5)*a;cam.position.y+=(Math.random()-.5)*a;cam.position.z+=(Math.random()-.5)*a;CAMSH*=Math.pow(.02,dt)}
+  extrasStep(dt,run);
+  let shk=null;if(CAMSH>.001&&started&&GS.shake){shk=cam.position.clone();const a=CAMSH;cam.position.x+=(Math.random()-.5)*a;cam.position.y+=(Math.random()-.5)*a;cam.position.z+=(Math.random()-.5)*a;CAMSH*=Math.pow(.02,dt)}
   ren.render(scene,cam);if(shk)cam.position.copy(shk);requestAnimationFrame(frame)}
+// ================= v19: settings, controller, music, title flyover, tutorial, career + achievements
+const GS=Object.assign({q:'high',fov:58,sens:1,inv:false,fps:false,shake:true,music:.5},(()=>{try{return JSON.parse(localStorage.getItem('dv-gs'))||{}}catch(e){return{}}})());let DRAWF=1;
+const QP={low:{pr:.75,sh:0,ms:1024,d:.7,soft:0,n:'Low'},medium:{pr:1,sh:1,ms:1024,d:.85,soft:0,n:'Medium'},high:{pr:1.5,sh:1,ms:2048,d:1,soft:1,n:'High'},ultra:{pr:2,sh:1,ms:4096,d:1.3,soft:1,n:'Ultra'}};
+function saveGS(){try{localStorage.setItem('dv-gs',JSON.stringify(GS))}catch(e){}}
+function applyGS(recompile){const q=QP[GS.q]||QP.high;ren.setPixelRatio(Math.min(q.pr,devicePixelRatio||1));const was=ren.shadowMap.enabled,wt=ren.shadowMap.type;ren.shadowMap.enabled=!!q.sh;ren.shadowMap.type=q.soft?T.PCFSoftShadowMap:T.PCFShadowMap;
+  if(sun.shadow.mapSize.x!==q.ms){sun.shadow.mapSize.set(q.ms,q.ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
+  if(recompile&&(was!==ren.shadowMap.enabled||wt!==ren.shadowMap.type))scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true)});
+  DRAWF=q.d;cam.fov=cl(+GS.fov||58,45,95);cam.updateProjectionMatrix();const f=$('#fpsC');if(f)f.hidden=!GS.fps}
+// ---- settings UI (Graphics / Controls / Audio)
+function buildSettings(){const tg=$('#tG');if(!tg||$('#gsBox'))return;const d=document.createElement('div');d.id='gsBox';d.className='gsb';
+  d.innerHTML=`<section><h3>Graphics</h3><label>Quality <select id="gsQ">${Object.entries(QP).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select></label><label>Field of view <input type="range" id="gsF" min="45" max="95" step="1"><b id="gsFv"></b></label><label class="ck"><input type="checkbox" id="gsFps"> Show FPS counter</label><label class="ck"><input type="checkbox" id="gsSh"> Camera shake</label><small>Low gives the most frames on older PCs. Ultra adds sharper shadows and a longer view.</small></section>
+  <section><h3>Controls</h3><label>Mouse sensitivity <input type="range" id="gsS" min="0.3" max="3" step="0.05"><b id="gsSv"></b></label><label class="ck"><input type="checkbox" id="gsI"> Invert mouse Y</label><p id="gsPad" class="note">Controller: plug one in and press any button.</p><button class="ghost" id="gsPadHelp">Controller layout</button></section>
+  <section><h3>Audio</h3><label>Music <input type="range" id="gsM" min="0" max="100" step="1"><b id="gsMv"></b></label><small>Master volume is above. Music plays softer while you work.</small><button class="ghost" id="gsTut">Restart the tutorial</button></section>`;
+  tg.insertBefore(d,tg.querySelector('#gameInfo'));const q=$('#gsQ'),F=$('#gsF'),S=$('#gsS'),M=$('#gsM');q.value=GS.q;F.value=GS.fov;S.value=GS.sens;M.value=Math.round(GS.music*100);$('#gsFps').checked=GS.fps;$('#gsSh').checked=GS.shake;$('#gsI').checked=GS.inv;
+  const lab=()=>{$('#gsFv').textContent=GS.fov+'°';$('#gsSv').textContent=(+GS.sens).toFixed(2)+'×';$('#gsMv').textContent=Math.round(GS.music*100)+'%'};lab();
+  q.onchange=()=>{GS.q=q.value;applyGS(true);saveGS();toast(`Graphics: ${QP[GS.q].n}`)};F.oninput=()=>{GS.fov=+F.value;applyGS();lab();saveGS()};S.oninput=()=>{GS.sens=+S.value;lab();saveGS()};M.oninput=()=>{GS.music=M.value/100;lab();saveGS()};
+  $('#gsFps').onchange=e=>{GS.fps=e.target.checked;applyGS();saveGS()};$('#gsSh').onchange=e=>{GS.shake=e.target.checked;saveGS()};$('#gsI').onchange=e=>{GS.inv=e.target.checked;saveGS()};
+  $('#gsPadHelp').onclick=()=>toast('Controller: left stick move · right stick look · A jump/brake · B enter/exit · X chainsaw · Y next machine · RT cut / bucket in · LT dump · RB/LB arm up/down · D-pad tip, hitch, lights, engine · Start menu · Back map · L3 run · R3 camera');
+  $('#gsTut').onclick=()=>{if(mode=='join'){toast('The tutorial runs in your own valley');return}TUT.i=0;TUT.on=true;TUT.base=null;try{localStorage.removeItem(SK+'-tut')}catch(e){}closeMenu();tutDraw()}}
+// ---- FPS counter
+const FPS={t:0,n:0,v:0};
+// ---- controller (standard gamepad mapping)
+const GP={held:new Set(),on:false,st:false,ml:false};const GPB={0:'Space',1:'KeyE',2:'KeyG',3:'Tab',4:'KeyN',5:'KeyJ',8:'KeyM',10:'ShiftLeft',11:'F5',12:'KeyI',13:'KeyQ',14:'KeyF',15:'Enter'};
+function gpStep(dt){let g=null;try{for(const p of(navigator.getGamepads?navigator.getGamepads():[]))if(p&&p.connected){g=p;break}}catch(e){}
+  if(!g){if(GP.on){GP.on=false;for(const k of GP.held)keys[k]=false;GP.held.clear();if(GP.ml){mouseL=false;GP.ml=false}const e=$('#gsPad');if(e)e.textContent='Controller: plug one in and press any button.'}return}
+  if(!GP.on){GP.on=true;toast('Controller connected');const e=$('#gsPad');if(e)e.textContent='Controller connected: '+g.id.slice(0,48)}
+  const dz=v=>Math.abs(v)<.16?0:(v-Math.sign(v)*.16)/.84,B=i=>!!(g.buttons[i]&&(g.buttons[i].pressed||g.buttons[i].value>.5));const ax=dz(g.axes[0]||0),ay=dz(g.axes[1]||0),rx=dz(g.axes[2]||0),ry=dz(g.axes[3]||0);
+  const st=B(9);if(st&&!GP.st){if(bigMapOpen())closeBigMap();else if(menuOpen())closeMenu();else if(started)openMenu()}GP.st=st;
+  const want=new Set();if(started&&!menuOpen()){if(ay<-.3)want.add('KeyW');if(ay>.3)want.add('KeyS');if(ax<-.3)want.add('KeyA');if(ax>.3)want.add('KeyD');for(const i in GPB)if(B(+i))want.add(GPB[i]);
+    const rt=B(7),lt=B(6);if(cur){if(rt)want.add('KeyK');if(lt)want.add('Comma')}else if(rt!==GP.ml){mouseL=rt;GP.ml=rt}
+    if(rx||ry)look(rx*Math.abs(rx)*800*dt/(cur&&camMode!='in'?.5:1),ry*Math.abs(ry)*560*dt/(cur&&camMode!='in'?.6:1))}
+  for(const k of want)if(!GP.held.has(k)){keys[k]=true;press(k)}for(const k of GP.held)if(!want.has(k))keys[k]=false;GP.held=want}
+// ---- music: fingerpicked acoustic guitar, bass, pad, brushes (all synthesized live)
+const MUS={g:null,rv:null,next:0,e:0,bar:0,lead:71,on:false};const ET=60/96/2;
+const CHD={G:[43,50,[55,59,62,67]],D:[50,45,[54,57,62,66]],Em:[52,47,[55,59,64,67]],C:[48,43,[55,60,64,67]],Am:[45,52,[57,60,64,69]]};
+const SONG=[['G','D','Em','C'],['G','D','Em','C'],['C','G','D','G'],['G','D','Em','C'],['Em','C','G','D'],['Am','C','G','D'],['C','G','D','G'],['G','C','G','D']];const PENTA=[62,64,67,69,71,74,76,79];
+const PLK={};function pluckBuf(m,br){const k=m+'|'+br;if(PLK[k])return PLK[k];const sr=AC.sampleRate,f=440*Math.pow(2,(m-69)/12),Np=Math.max(2,Math.round(sr/f)),len=Math.round(sr*(m<50?2.6:2)),b=AC.createBuffer(1,len,sr),d=b.getChannelData(0),buf=new Float32Array(Np),r=mulberry(m*31+br*7);
+  let y=0;for(let i=0;i<Np;i++){y+=(br?.7:.4)*((r()*2-1)-y);buf[i]=y}const dec=.9965+Math.min(.003,(60-m)*.00008);let p=0;for(let i=0;i<len;i++){const a=buf[p],nb=buf[(p+1)%Np];d[i]=a;buf[p]=dec*(.5*(a+nb));p=(p+1)%Np}
+  let mx=0;for(let i=0;i<len;i++)mx=Math.max(mx,Math.abs(d[i]));for(let i=0;i<len;i++)d[i]*=.9/(mx||1);return PLK[k]=b}
+function musInit(){if(MUS.g||!AE)return;MUS.g=AC.createGain();MUS.g.gain.value=0;MUS.g.connect(AE.ms);const cv=AC.createConvolver(),sr=AC.sampleRate,L=Math.round(sr*2.4),ir=AC.createBuffer(2,L,sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3.2)}cv.buffer=ir;MUS.rv=AC.createGain();MUS.rv.gain.value=.28;MUS.rv.connect(cv);cv.connect(MUS.g);MUS.next=AC.currentTime+.3}
+function mNote(t,buf,vel,pan,rate=1){const s=AC.createBufferSource();s.buffer=buf;s.playbackRate.value=rate;const g=AC.createGain();g.gain.value=vel;let o=g;if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=pan;g.connect(p);o=p}o.connect(MUS.g);o.connect(MUS.rv);s.connect(g);s.start(t);s.stop(t+buf.duration);s.onended=()=>{try{o.disconnect();g.disconnect()}catch(e){}}}
+function mNoise(t,f,q,dec,vel,type='bandpass'){const s=noiseSrc(),b=bq(type,f,q),g=AC.createGain();g.gain.setValueAtTime(vel,t);g.gain.exponentialRampToValueAtTime(.0005,t+dec);chain(s,b,g,MUS.g);s.stop(t+dec+.05);s.onended=()=>{try{g.disconnect()}catch(e){}}}
+function mKick(t,vel){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);g.gain.setValueAtTime(vel,t);g.gain.exponentialRampToValueAtTime(.0005,t+.35);o.connect(g);g.connect(MUS.g);o.start(t);o.stop(t+.4)}
+function mPad(t,ch,dur){for(const m of ch[2].slice(0,3)){const o=AC.createOscillator();o.type='triangle';o.frequency.value=440*Math.pow(2,(m-69)/12);o.detune.value=(Math.random()-.5)*10;const f=bq('lowpass',900,.5),g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.018,t+.8);g.gain.setValueAtTime(.018,t+dur-.6);g.gain.linearRampToValueAtTime(0,t+dur+.4);chain(o,f,g,MUS.g);g.connect(MUS.rv);o.start(t);o.stop(t+dur+.5)}}
+function musSched(t){const e=MUS.e,bi=Math.floor(e/8)%(SONG.length*4),sec=SONG[Math.floor(bi/4)],ch=CHD[sec[bi%4]],k=e%8,full=MUS.bar>=4;
+  const pat=[ch[0],ch[2][2],ch[2][3],ch[2][1],ch[1],ch[2][2],ch[2][3],ch[2][2]],m=pat[k],hum=(Math.random()-.5)*.012;
+  mNote(t+hum,pluckBuf(m,0),k==0||k==4?.55:.32+Math.random()*.08,k==0||k==4?-.15:.2);if(k==0)mPad(t,ch,ET*8);
+  if(full){if(k==0||k==4)mKick(t,.22);if(k==2||k==6)mNoise(t,1900,.7,.13,.07);mNoise(t,7000,.6,.035,k%2?.035:.018,'highpass')}
+  const sIdx=Math.floor(bi/4);if((sIdx>=2)&&(k==1||k==3||k==6)&&Math.random()<.55){const c=PENTA.indexOf(MUS.lead);let j=cl((c<0?4:c)+((Math.random()*5)|0)-2,0,PENTA.length-1);if(ch[2].some(n=>(n-PENTA[j])%12==0)||Math.random()<.5)MUS.lead=PENTA[j];mNote(t+hum,pluckBuf(MUS.lead+12,1),.26,.35)}
+  MUS.e++;if(k==7)MUS.bar++}
+function musStep(){if(!AE)return;musInit();const t=AC.currentTime,tgt=GS.music<=.001?0:GS.music*(started?(paused?.55:.3):.85);MUS.g.gain.setTargetAtTime(tgt*.9,t,.6);if(tgt<=0){MUS.next=t+.2;return}if(MUS.next<t-.1)MUS.next=t+.05;while(MUS.next<t+.3){musSched(MUS.next);MUS.next+=ET}}
+addEventListener('pointerdown',()=>{if(!AC){initAudio();}if(AC&&AC.state=='suspended')AC.resume()},true);addEventListener('keydown',()=>{if(!AC)initAudio();if(AC&&AC.state=='suspended')AC.resume()},true);
+// ---- title screen flyover
+const FLY={a:0};function flyStep(dt){FLY.a+=dt*.035;const cx=LAND*.5,cz=LAND*.5,R=LAND*.55,x=cx+Math.cos(FLY.a)*R,z=cz+Math.sin(FLY.a)*R;cam.position.set(x,Math.max(hAt(cl(x,1,LAND-1),cl(z,1,LAND-1)),hAt(cx,cz))+22+Math.sin(FLY.a*1.7)*5,z);cam.lookAt(cx+Math.cos(FLY.a+1.2)*14,hAt(cx,cz)+2,cz+Math.sin(FLY.a+1.2)*14)}
+// ---- career ranks, stats, achievements (shared across your valleys)
+const RANKS=[[1,'Shovel Hand'],[3,'Operator'],[5,'Foreman'],[8,'Site Boss'],[12,'Contractor'],[16,'Earthworks Tycoon'],[20,'Valley Legend']];const rankOf=l=>{let r=RANKS[0];for(const x of RANKS)if(l>=x[0])r=x;return r};
+const STATS=Object.assign({trees:0,logs:0,jobs:0,earned:0,houses:0,saplings:0,km:0,hosted:0,joined:0,night:0,storm:0,tut:0},(()=>{try{return JSON.parse(localStorage.getItem('dv-stats'))||{}}catch(e){return{}}})());
+let ACH=(()=>{try{return JSON.parse(localStorage.getItem('dv-ach'))||{}}catch(e){return{}}})();
+function ST(k,n=1){STATS[k]=(STATS[k]||0)+n;CAR.dirty=true}
+const own=()=>VK.filter(k=>V[k].owned).length;
+const ACHS=[['tut','Certified Operator','Finish the tutorial',()=>STATS.tut>0,500],['tree1','Timber!','Fell your first tree',()=>STATS.trees>=1,100],['tree25','Lumberjack','Fell 25 trees',()=>STATS.trees>=25,600],['tree100','Clear-Cutter','Fell 100 trees',()=>STATS.trees>=100,2500],
+ ['log50','Log Pile','Cut 50 logs',()=>STATS.logs>=50,400],['job1','First Contract','Finish a contract or job offer',()=>STATS.jobs>=1,150],['job10','Reliable Contractor','Finish 10 contracts or job offers',()=>STATS.jobs>=10,750],['job50','Valley Builder','Finish 50 contracts or job offers',()=>STATS.jobs>=50,3000],
+ ['m10k','Making Money','Earn $10,000 in total',()=>STATS.earned>=1e4,500],['m100k','Six Figures','Earn $100,000 in total',()=>STATS.earned>=1e5,2500],['m1m','Dirt Millionaire','Earn $1,000,000 in total',()=>STATS.earned>=1e6,10000],
+ ['f3','Small Fleet','Own 3 machines',()=>own()>=3,300],['f6','Big Fleet','Own 6 machines',()=>own()>=6,1000],['fall','Every Machine','Own all 9 machines',()=>own()>=9,5000],
+ ['h1','Home Builder','Build a house for a neighbor',()=>STATS.houses>=1,500],['h5','Neighborhood','Build 5 houses',()=>STATS.houses>=5,2000],['plant','Green Thumb','Plant a sapling',()=>STATS.saplings>=1,150],['mods','Modder','Install 5 mods',()=>modInst.length>=5,200],
+ ['l5','Foreman','Reach level 5',()=>lvl>=5,0],['l12','Contractor','Reach level 12',()=>lvl>=12,0],['l20','Valley Legend','Reach level 20',()=>lvl>=20,0],['km10','Road Trip','Drive 10 km',()=>STATS.km>=10,500],['km50','Long Hauler','Drive 50 km',()=>STATS.km>=50,2000],
+ ['night','Night Shift','Work in the dark',()=>STATS.night>=60,100],['storm','Storm Chaser','Keep working through a thunderstorm',()=>STATS.storm>=60,200],['host','Open for Business','Host a multiplayer valley',()=>STATS.hosted>=1,200],['join','Good Neighbor','Play in a friend\'s valley',()=>STATS.joined>=1,200]];
+const CAR={t:0,dirty:false,lm:null,lp:null,saveT:0};
+function achCheck(){for(const[id,n,d,f,pay]of ACHS){if(ACH[id])continue;let ok=false;try{ok=f()}catch(e){}if(ok){ACH[id]=Date.now();if(pay)money+=pay;achPop(n,d,pay);CAR.dirty=true;try{localStorage.setItem('dv-ach',JSON.stringify(ACH))}catch(e){}}}}
+const achQ=[];let achBusy=false;
+function achPop(n,d,pay){achQ.push([n,d,pay]);if(!achBusy)achNext()}
+function achNext(){const a=achQ.shift();if(!a){achBusy=false;return}achBusy=true;const e=$('#achPop');e.querySelector('b').textContent=a[0];e.querySelector('span').textContent=a[1]+(a[2]?` · +$${a[2].toLocaleString()}`:'');e.classList.add('show');chime();setTimeout(()=>{e.classList.remove('show');setTimeout(achNext,500)},4200)}
+function chime(){if(!AE)return;playBuf(synth('chime',1.6,(d,sr)=>{[[0,76],[.09,79],[.18,83],[.3,88]].forEach(([t,m])=>{const f=440*Math.pow(2,(m-69)/12);ping(d,sr,t,f,.35,.6);ping(d,sr,t,f*2.01,.15,.18);ping(d,sr,t,f*3,.06,.08)})}),null,null,.5)}
+const _dl0=drawLvl;drawLvl=function(){_dl0();const e=$('#lvl');if(e){e.querySelector('b').textContent=`Lv ${lvl} · ${rankOf(lvl)[1]}`}};
+const _xa0=xpAdd;xpAdd=function(n){const b=lvl;_xa0(n);if(rankOf(lvl)!==rankOf(b)){const r=rankOf(lvl);setTimeout(()=>{bigBanner('PROMOTED',`You are now a ${r[1]}`);chime()},300)}};
+function bigBanner(a,b){const e=$('#banner');e.querySelector('b').textContent=a;e.querySelector('span').textContent=b;e.classList.remove('show');void e.offsetWidth;e.classList.add('show')}
+function drawCareer(){const el=$('#tCar');if(!el)return;const r=rankOf(lvl),ni=RANKS.findIndex(x=>x===r),nx=RANKS[ni+1],a=lvlAt(lvl),b=lvlAt(lvl+1),got=ACHS.filter(x=>ACH[x[0]]).length;
+  const stat=(n,v)=>`<div class="cs"><b>${v}</b><span>${n}</span></div>`;
+  el.innerHTML=`<div class="crk"><div><div class="h" style="font-size:15px;opacity:.75">${esc(SLOTNAME)} · Earthworks</div><div class="h crt">${r[1]}</div><div>Level ${lvl} · ${Math.floor(xp).toLocaleString()} XP${nx?` · next rank <b>${nx[1]}</b> at level ${nx[0]}`:' · top rank'}</div><div class="cbar"><s style="width:${cl((xp-a)/(b-a),0,1)*100}%"></s></div></div><div class="cach"><b>${got}</b>/${ACHS.length}<span>achievements</span></div></div>
+  <div class="cstats">${stat('Trees felled',STATS.trees)}${stat('Logs cut',STATS.logs)}${stat('Jobs finished',STATS.jobs)}${stat('Money earned','$'+Math.round(STATS.earned).toLocaleString())}${stat('Houses built',STATS.houses)}${stat('Distance driven',STATS.km.toFixed(1)+' km')}${stat('Machines owned',own()+' / 9')}${stat('Mods installed',modInst.length)}</div>
+  <h3 class="h" style="margin:14px 0 8px;color:var(--hv)">Achievements</h3><div class="cgrid">${ACHS.map(([id,n,d,,pay])=>`<div class="ca${ACH[id]?' on':''}"><i>${ACH[id]?'★':'☆'}</i><div><b>${n}</b><span>${d}${pay?` · $${pay.toLocaleString()}`:''}</span></div></div>`).join('')}</div>`}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+// ---- guided tutorial for brand-new valleys
+const TUTS=[['Welcome to Dig Valley!','Walk around with W A S D and look with the mouse.'],['Climb into a machine','Walk up to your bulldozer and press E.'],['Start it up','Press Enter to start the engine.'],['Drive','W and S drive, A and D steer. Drive over to some dirt.'],['Move some dirt','Hold the left mouse button and move the mouse (or press N) to lower the blade, then push dirt around.'],['Find work','Press Esc to open the menu. Contracts and job offers pay the bills. Have a look, then close it.'],['Grab the chainsaw','Press E to get out, then press G. The saw pull-starts.'],['Fell a tree','Walk up to a tree and hold the left mouse button. Notch, back cut… timber!'],['Make logs','Hold the left mouse button at the yellow mark on the trunk to cut logs. Neighbors pay for log cabins.']];
+const TUT={on:false,i:0,base:null,dist:0,lx:null,lz:null,work:0,menu:false};
+function tutStart(){if(mode=='join')return;let s=null;try{s=localStorage.getItem(SK+'-tut')}catch(e){}if(s=='done')return;if(s==null&&(xp>20||Object.keys(done).length))return;TUT.on=true;TUT.i=s?Math.min(TUTS.length-1,+s||0):0;tutDraw()}
+function tutDraw(){const e=$('#tut');if(!e)return;e.hidden=!TUT.on||!started;if(!TUT.on)return;const s=TUTS[TUT.i];e.querySelector('.tn').textContent=`TUTORIAL ${TUT.i+1}/${TUTS.length}`;e.querySelector('b').textContent=s[0];e.querySelector('p').textContent=s[1];e.querySelector('s').style.width=(TUT.i/TUTS.length*100)+'%'}
+function tutNext(){TUT.i++;TUT.base=null;TUT.dist=0;TUT.work=0;TUT.menu=false;sfx('click');if(TUT.i>=TUTS.length){TUT.on=false;try{localStorage.setItem(SK+'-tut','done')}catch(e){}ST('tut');bigBanner('TUTORIAL COMPLETE','You\'re ready to run your own earthworks company');money+=500;toast('Tutorial bonus +$500');tutDraw();return}try{localStorage.setItem(SK+'-tut',String(TUT.i))}catch(e){}tutDraw()}
+function tutStep(dt){const te=$('#tut');if(te&&TUT.on&&started){const h=menuOpen()||bigMapOpen();if(te.hidden!==h)te.hidden=h}if(!TUT.on||!started||mode=='join')return;const i=TUT.i,v=cur&&V[cur];if(TUT.base==null)TUT.base={trees:STATS.trees,wood};
+  const me=cur?v:P;if(TUT.lx!=null)TUT.dist+=Math.min(2,Math.hypot(me.x-TUT.lx,me.z-TUT.lz));TUT.lx=me.x;TUT.lz=me.z;
+  if(i==0&&!cur&&TUT.dist>6)tutNext();else if(i==0&&cur){TUT.i=1;tutNext()}
+  else if(i==1&&cur)tutNext();else if(i==2&&v&&v.engine)tutNext();else if(i==3&&v&&TUT.dist>18)tutNext();else if(i==4&&v){TUT.work+=(v.work>.12?dt:0);if(TUT.work>1.5)tutNext()}
+  else if(i==5){if(menuOpen())TUT.menu=true;else if(TUT.menu)tutNext()}else if(i==6&&SAW.on&&SAW.ph=='run')tutNext();else if(i==7&&STATS.trees>TUT.base.trees)tutNext();else if(i==8&&wood>TUT.base.wood)tutNext()}
+// ---- per-frame
+function extrasStep(dt,run){FPS.n++;FPS.t+=dt;if(FPS.t>=.5){FPS.v=Math.round(FPS.n/FPS.t);FPS.n=0;FPS.t=0;const f=$('#fpsC');if(f&&GS.fps)f.textContent=FPS.v+' FPS'}
+  gpStep(dt);musStep();if(!started){flyStep(dt);return}
+  if(CAR.lm==null)CAR.lm=money;if(money>CAR.lm)ST('earned',money-CAR.lm);CAR.lm=money;
+  if(run){const v=cur&&V[cur];if(v){if(CAR.lp&&CAR.lp.k==cur){const d=Math.hypot(v.x-CAR.lp.x,v.z-CAR.lp.z);if(d<3)STATS.km+=d/1000}CAR.lp={k:cur,x:v.x,z:v.z}}else CAR.lp=null;if(NT>.6)STATS.night+=dt;if(WX.s=='storm')STATS.storm+=dt;if(mode=='join')STATS.joined=Math.max(1,STATS.joined)}
+  tutStep(dt);CAR.t+=dt;if(CAR.t>1){CAR.t=0;achCheck();if(!$('#tCar').hidden&&menuOpen())drawCareer()}CAR.saveT+=dt;if(CAR.saveT>10){CAR.saveT=0;try{localStorage.setItem('dv-stats',JSON.stringify(STATS))}catch(e){}}}
+function extrasInit(){const ts=$('#tutSkip');if(ts)ts.onclick=()=>{TUT.on=false;try{localStorage.setItem(SK+'-tut','done')}catch(e){}tutDraw();toast('Tutorial skipped. You can restart it in Settings.')};buildSettings();applyGS(false);drawLvl()}
+
+extrasInit();
 requestAnimationFrame(frame);
 }
 </script>
