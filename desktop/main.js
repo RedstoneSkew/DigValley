@@ -2,7 +2,13 @@
 // for updates in the background (at launch and every 2 minutes).
 const {app,BrowserWindow,Menu,ipcMain}=require('electron');const path=require('path');const net=require('./server');const {pick,update,prune}=require('./updater');
 const REPO='https://raw.githubusercontent.com/RedstoneSkew/DigValley/main/game/';
-ipcMain.handle('dv-host',(e,p)=>net.host(Number(p)||7777));ipcMain.handle('dv-stop',()=>net.stop());ipcMain.on('dv-announce',(e,i)=>net.announce(i));ipcMain.handle('dv-games',()=>net.games());
+ipcMain.handle('dv-host',(e,p)=>net.host(p));
+const {execFile}=require('child_process');
+function fwCheck(){if(process.platform!=='win32')return Promise.resolve(true);return new Promise(r=>execFile('netsh',['advfirewall','firewall','show','rule','name=Dig Valley TCP 7777'],{windowsHide:true},(e,out)=>r(!e&&/7777/.test(String(out||'')))))}
+ipcMain.handle('dv-fw-check',()=>fwCheck());
+ipcMain.handle('dv-fw-fix',async()=>{if(process.platform!=='win32')return true;
+  const cmd='netsh advfirewall firewall delete rule name="Dig Valley TCP 7777" & netsh advfirewall firewall delete rule name="Dig Valley UDP 7778" & netsh advfirewall firewall add rule name="Dig Valley TCP 7777" dir=in action=allow protocol=TCP localport=7777 profile=any & netsh advfirewall firewall add rule name="Dig Valley UDP 7778" dir=in action=allow protocol=UDP localport=7778 profile=any';
+  await new Promise(r=>execFile('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-Command',"Start-Process -FilePath cmd.exe -ArgumentList '/c "+cmd+"' -Verb RunAs -WindowStyle Hidden -Wait"],{windowsHide:true},()=>r()));return fwCheck()});ipcMain.handle('dv-stop',()=>net.stop());ipcMain.on('dv-announce',(e,i)=>net.announce(i));ipcMain.handle('dv-games',()=>net.games());
 let win=null,current=null,pending=null;
 const bundled=path.join(__dirname,'game');
 function dirs(){const u=app.getPath('userData');return{base:path.join(u,'games'),legacy:path.join(u,'game')}}
