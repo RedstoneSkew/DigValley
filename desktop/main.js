@@ -16,7 +16,7 @@ function load(c,updated){current=c;pending=null;win.loadFile(path.join(c.dir,'in
 async function check(){const {base,legacy}=dirs();const r=await update(REPO,bundled,base,legacy);if(r&&win&&!win.isDestroyed()){pending=r;win.webContents.send('dv-update',r.ver)}}
 ipcMain.handle('dv-restart',()=>{const {base,legacy}=dirs();const c=pending||pick(bundled,base,legacy);const up=!!pending||(current&&c.ver>current.ver);net.stop();load(c,up);setTimeout(()=>prune(base,c.dir),5000)});
 ipcMain.handle('dv-version',()=>current&&current.ver);
-function go(){Menu.setApplicationMenu(null);win=new BrowserWindow({icon:require('path').join(__dirname,'icon.png'),width:1400,height:860,backgroundColor:'#1f1d1a',title:'Dig Valley',autoHideMenuBar:true,webPreferences:{contextIsolation:true,preload:path.join(__dirname,'preload.js')}});
+function go(){Menu.setApplicationMenu(null);win=new BrowserWindow({icon:require('path').join(__dirname,'icon.png'),width:1400,height:860,backgroundColor:'#1f1d1a',title:'Dig Valley',autoHideMenuBar:true,webPreferences:{contextIsolation:true,backgroundThrottling:false,preload:path.join(__dirname,'preload.js')}});
   win.webContents.on('before-input-event',(e,i)=>{if(i.type==='keyDown'&&i.key==='F11'){win.setFullScreen(!win.isFullScreen());e.preventDefault()}});
   const {base,legacy}=dirs();load(pick(bundled,base,legacy),false);setTimeout(()=>prune(base,current.dir),8000);setTimeout(check,2500);setInterval(check,120000)}
 app.whenReady().then(go);app.on('window-all-closed',()=>{net.stop();app.quit()});

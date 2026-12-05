@@ -19,4 +19,6 @@ The game updates itself: every time it starts it checks this repository for a ne
 
 ## Multiplayer
 
-Press **Host game** to run a server. Friends on the same network see it under **Join game**; friends elsewhere type the host's IP address. Windows may ask to allow Dig Valley through the firewall: click **Allow**.
+**Online (anywhere):** press **Host game**, keep **List my valley online** ticked, and optionally set a join code. Friends press **Join game**, click your valley in the list and type the code. Games travel through free public relays (HiveMQ, with EMQX and Mosquitto as backups) and are encrypted with the join code. No router or firewall setup needed.
+
+**Same Wi-Fi only:** untick **List my valley online** when hosting. Friends on your network see it in **Join game**, or type your IP address. If Windows Firewall blocks them, click **Allow friends to join** on the host's screen.
