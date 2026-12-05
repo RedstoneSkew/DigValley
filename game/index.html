@@ -28,7 +28,7 @@ kbd{display:inline-block;min-width:26px;padding:1px 6px;border-radius:4px;backgr
 .kr span:first-child{display:flex;gap:3px;flex-wrap:wrap}
 #topr{top:12px;right:12px;display:flex;gap:12px;align-items:center;padding:8px 10px 8px 14px}
 .logo{background:var(--hv);color:var(--asph);padding:2px 9px;border-radius:5px;font-size:20px;line-height:1.1;transform:skew(-8deg)}
-#jobsHud{top:108px;right:12px;width:270px;padding:8px 12px;font-size:13px}#jobsHud .jh{margin:4px 0 6px}#jobsHud .jt{display:flex;justify-content:space-between;gap:8px}#jobsHud .jt b{color:#7fd87f}#jobsHud .ar{display:inline-block;width:16px;text-align:center;color:#ffc21a;font-weight:700}#jobsHud .bar{height:6px;margin-top:3px}#jobsHud .hint{opacity:.7;font-size:12px}#lvl{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;white-space:nowrap}#lvl b{color:#7fd87f}#lvl i{width:70px;height:5px;background:#0006;border-radius:3px;overflow:hidden;display:inline-block}#lvl s{display:block;height:100%;width:0;background:#7fd87f;text-decoration:none}.offers h3{margin:16px 0 6px;color:var(--hv);font-size:17px}.offer{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}.offer .od{font-size:12.5px;opacity:.8}.offer .ob{flex:0 0 auto}.offer.act{background:#ffffff08}#chat{position:fixed;left:14px;bottom:200px;width:360px;max-width:60vw;z-index:6;pointer-events:none;font-size:14px}#chat .cm{background:#000a;padding:4px 9px;border-radius:7px;margin-top:4px;transition:opacity .6s;color:#fff;text-shadow:0 1px 2px #000}#chat .cm b{margin-right:6px}#chatIn{position:fixed;left:14px;bottom:166px;width:360px;max-width:60vw;z-index:7;padding:7px 10px;border-radius:8px;border:2px solid var(--hv);background:#1d1b18;color:#fff;font:15px Barlow,sans-serif}#money{font-size:26px;color:var(--hv);white-space:nowrap}
+#jobsHud{top:108px;right:12px;width:270px;padding:8px 12px;font-size:13px}#jobsHud .jh{margin:4px 0 6px}#jobsHud .jt{display:flex;justify-content:space-between;gap:8px}#jobsHud .jt b{color:#7fd87f}#jobsHud .ar{display:inline-block;width:16px;text-align:center;color:#ffc21a;font-weight:700}#jobsHud .bar{height:6px;margin-top:3px}#jobsHud .hint{opacity:.7;font-size:12px}#bigmap{position:fixed;inset:0;z-index:40;background:rgba(10,9,7,.72);display:flex;align-items:center;justify-content:center}#bigmap[hidden]{display:none}.bmw{background:#1f1d1a;border:2px solid #000;border-radius:14px;padding:12px;box-shadow:0 10px 40px #000a;max-width:96vw}.bmh{display:flex;align-items:center;gap:14px;margin-bottom:8px}.bmh b{font:800 24px 'Barlow Condensed',sans-serif;color:var(--hv)}.bmh span{flex:1;opacity:.75;font-size:13px}.bmb{display:flex;gap:12px;align-items:flex-start}#bmc{width:min(82vh,78vw);height:min(82vh,78vw);border-radius:10px;border:2px solid #000;background:#14130f}.bml{display:flex;flex-direction:column;gap:7px;font-size:13px;min-width:130px}.bml div{display:flex;align-items:center;gap:7px}.bml i{width:14px;height:14px;display:inline-block;border:1px solid #000}@media (max-width:760px){.bml{display:none}}#lvl{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;white-space:nowrap}#lvl b{color:#7fd87f}#lvl i{width:70px;height:5px;background:#0006;border-radius:3px;overflow:hidden;display:inline-block}#lvl s{display:block;height:100%;width:0;background:#7fd87f;text-decoration:none}.offers h3{margin:16px 0 6px;color:var(--hv);font-size:17px}.offer{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}.offer .od{font-size:12.5px;opacity:.8}.offer .ob{flex:0 0 auto}.offer.act{background:#ffffff08}#chat{position:fixed;left:14px;bottom:200px;width:360px;max-width:60vw;z-index:6;pointer-events:none;font-size:14px}#chat .cm{background:#000a;padding:4px 9px;border-radius:7px;margin-top:4px;transition:opacity .6s;color:#fff;text-shadow:0 1px 2px #000}#chat .cm b{margin-right:6px}#chatIn{position:fixed;left:14px;bottom:166px;width:360px;max-width:60vw;z-index:7;padding:7px 10px;border-radius:8px;border:2px solid var(--hv);background:#1d1b18;color:#fff;font:15px Barlow,sans-serif}#money{font-size:26px;color:var(--hv);white-space:nowrap}
 #wx{color:var(--mut);font-size:13px;line-height:1.2;white-space:nowrap}
 #topr button{min-height:38px;padding:4px 12px}
 #plist{top:84px;right:12px;font-size:13px;min-width:150px;max-width:220px;padding:8px 12px}#plist .h{font-size:16px;color:var(--hv)}#plist .pr{display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#plist i{width:9px;height:9px;border-radius:50%;flex:none}
@@ -109,7 +109,7 @@ body:not(.on) .plate:not(#upd),body:not(.on) #pad{display:none!important}
 <div class="plate" id="upd" hidden><span id="updT">Update ready</span><button id="bUpd">Restart now</button><button class="ghost" id="bUpdL">Later</button></div>
 <div id="tags"></div>
 <div id="pad"><div class="g"><span></span><button data-k="KeyW">▲</button><span></span><button data-k="KeyA">◀</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button></div>
-<div class="g"><button data-k="KeyJ">J</button><button data-k="KeyK">K</button><button data-k="KeyE">E</button><button data-k="KeyN">N</button><button data-k="KeyM">M</button><button data-k="Tab">Tab</button><button data-k="KeyI">I</button><button data-k="KeyC">C</button><button data-k="Space">Jump</button><button data-k="ShiftLeft" data-latch="1">Shift</button><button data-k="Enter">Eng</button><button data-k="Escape">Menu</button></div></div>
+<div class="g"><button data-k="KeyJ">J</button><button data-k="KeyK">K</button><button data-k="KeyE">E</button><button data-k="KeyN">N</button><button data-k="Comma">,</button><button data-k="Tab">Tab</button><button data-k="KeyI">I</button><button data-k="KeyC">C</button><button data-k="Space">Jump</button><button data-k="ShiftLeft" data-latch="1">Shift</button><button data-k="Enter">Eng</button><button data-k="Escape">Menu</button></div></div>
 
 <div class="ov" id="modsOv" hidden style="z-index:60"><div class="card wide"><h1 style="margin-bottom:10px">MODHUB</h1><div id="mhHome"></div><div class="row" style="margin-top:12px"><button id="bModsBack">Back to the main menu</button></div></div></div>
 <div class="ov" id="start"><div class="card wide">
@@ -611,7 +611,7 @@ function rollerWork(v,dt,ctl){const sp=Math.abs(v.speed);v.vib=v.engine&&sp>.15;
 function bedTarget(x,z){for(const k of['truck','trailer']){const v=V[k];if(!v.owned||v.tipping)continue;const c=k=='truck'?1.25:.2;if(Math.hypot(x-(v.x-Math.sin(v.yaw)*c),z-(v.z-Math.cos(v.yaw)*c))<(k=='truck'?2.4:2.6))return v}return null}
 function loadInto(tr,r){const room=Math.max(0,(tr.cap||8)-LS(tr.ld)),f=Math.min(1,room/(r[0]+r[1]+r[2]||1));tr.ld.t+=r[0]*f;tr.ld.c+=r[1]*f;tr.ld.g+=r[2]*f;r[0]*=1-f;r[1]*=1-f;r[2]*=1-f}
 function loaderWork(v,dt,ctl){const p=LP[v.key];
-  if(ctl){const ar=(K('KeyJ')?1:0)-(K('KeyN')?1:0),tl=(K('KeyK')?1:0)-(K('KeyM')?1:0);v.arm+=ar*.45*dt-tool.L[1]*.003;v.tilt+=tl*1.3*dt-tool.R[0]*.005-tool.R[1]*.006-tool.L[0]*.004;if(ar||tl||tool.L[1]||tool.R[0]||tool.R[1]||tool.L[0])v.work=Math.max(v.work,.6)}
+  if(ctl){const ar=(K('KeyJ')?1:0)-(K('KeyN')?1:0),tl=(K('KeyK')?1:0)-(K('Comma')?1:0);v.arm+=ar*.45*dt-tool.L[1]*.003;v.tilt+=tl*1.3*dt-tool.R[0]*.005-tool.R[1]*.006-tool.L[0]*.004;if(ar||tl||tool.L[1]||tool.R[0]||tool.R[1]||tool.L[0])v.work=Math.max(v.work,.6)}
   v.arm=cl(v.arm,0,1);v.tilt=cl(v.tilt,-1,1);v.work*=Math.max(0,1-dt*3);
   const ang=p.a0+(p.a1-p.a0)*v.arm,ey=p.py+p.L*Math.sin(ang),ez=p.pz+p.L*Math.cos(ang),fx=Math.sin(v.yaw),fz=Math.cos(v.yaw),sx=Math.cos(v.yaw),sz=-Math.sin(v.yaw);
   const bottom=v.y+ey-.08+Math.tan(v.pitch)*ez,L=LS(v.ld);
@@ -912,7 +912,7 @@ function setMute(m){muted=m;$('#bSnd').textContent='Sound: '+(m?'off':'on');if(A
 
 // ---------- state
 const VK=['dozer','exc','truck','bike','tractor','wloader','pickup','trailer','roller'];
-let money=0,cur=null,best=0,started=false,paused=false,shake=0,camMode='out',lookYaw=0,lookPitch=-.08,showMini=true,helpMin=false,locked=false;const done={};
+let FV='first',money=0,cur=null,best=0,started=false,paused=false,shake=0,camMode='out',lookYaw=0,lookPitch=-.08,showMini=true,helpMin=false,locked=false;const done={};
 const P={x:YARD.x-4,z:YARD.z+8,y:0,vy:0,yaw:Math.PI,pitch:-.12,gr:true,bob:0};
 const keys={},K=c=>!!keys[c],SH=()=>K('ShiftLeft')||K('ShiftRight'),tool={L:[0,0],R:[0,0]};
 const isTouch=matchMedia('(pointer:coarse)').matches;
@@ -1001,10 +1001,10 @@ function dropLoad(v,cells){if(LS(v.ld)<.02)return;const c=[...cells],r=take(v.ld
 const BCAP=1.6;let digSnd=0;
 function overBed(x,z){return !!bedTarget(x,z)}
 function excWork(v,dt,ctl){const ps=v.swing,pr=v.reach;
-  if(ctl){if(SH()){if(K('KeyJ'))v.swing+=dt;if(K('KeyN'))v.swing-=dt;if(K('KeyK'))v.reach+=2.4*dt;if(K('KeyM'))v.reach-=2.4*dt}
-    else{if(K('KeyJ'))v.by+=2.2*dt;if(K('KeyN'))v.by-=2.2*dt;if(K('KeyK'))v.curl+=1.6*dt;if(K('KeyM'))v.curl-=1.6*dt}
+  if(ctl){if(SH()){if(K('KeyJ'))v.swing+=dt;if(K('KeyN'))v.swing-=dt;if(K('KeyK'))v.reach+=2.4*dt;if(K('Comma'))v.reach-=2.4*dt}
+    else{if(K('KeyJ'))v.by+=2.2*dt;if(K('KeyN'))v.by-=2.2*dt;if(K('KeyK'))v.curl+=1.6*dt;if(K('Comma'))v.curl-=1.6*dt}
     v.swing-=tool.L[0]*.004;v.reach+=tool.L[1]*.012;v.by-=tool.R[1]*.012;v.curl-=tool.R[0]*.006;
-    if(K('KeyJ')||K('KeyN')||K('KeyK')||K('KeyM')||tool.L[0]||tool.L[1]||tool.R[0]||tool.R[1])v.work=Math.max(v.work,.7)}
+    if(K('KeyJ')||K('KeyN')||K('KeyK')||K('Comma')||tool.L[0]||tool.L[1]||tool.R[0]||tool.R[1])v.work=Math.max(v.work,.7)}
   v.work*=Math.max(0,1-dt*3);v.reach=cl(v.reach,3,8);v.curl=cl(v.curl,-1.9,1);
   const a=v.yaw+v.swing;v.tx=v.x+Math.sin(a)*v.reach;v.tz=v.z+Math.cos(a)*v.reach;const s=hAt(v.tx,v.tz);
   v.by=cl(v.by,Math.max(s-3,v.y-6.2),v.y+7.2);const drag=Math.abs(v.swing-ps)+Math.abs(v.reach-pr)>1e-4;
@@ -1155,15 +1155,41 @@ function remoteVoice(dt){if(!AE)return;let best2=null,bd=60;for(const R of remot
   set('ex',p.g*(.45+.55*rn)*(.6+.65*o.load));set('cl',p.clat*(.8+.5*o.load));set('in',.01+.05*o.load*rn);if(p.tracks){o.ck.playbackRate.setTargetAtTime(Math.max(.01,Math.abs(sp)/.21/6),t,.05);set('ck',Math.abs(sp)>.05?.07:0)}if(p.hyd)set('hy',p.hyd*.03*sw);if(p.alarm)set('al',sp<-.08&&(t%1)<.5?.045:0);set('rd',Math.min(.05,Math.abs(sp)*.004));
   const dx=R.x-cam.position.x,dz=R.z-cam.position.z,ang=Math.atan2(dx,dz)-Math.atan2(cam.getWorldDirection(_ep).x,_ep.z);o.pan.pan.setTargetAtTime(cl(-Math.sin(ang),-1,1)*.85,t,.1);o.out.gain.setTargetAtTime(1/(1+bd*.11)*(1-bd/60),t,.1)}
 
+// ---------- local avatar (third person on foot)
+const ME=mkWorker('#ffb000');ME.amp=0;ME.g.visible=false;
+// ---------- big map (M)
+const bigM=document.createElement('div');bigM.id='bigmap';bigM.hidden=true;bigM.innerHTML='<div class="bmw"><div class="bmh"><b id="bmTitle">Map</b><span id="bmSub"></span><button class="ghost" id="bmClose">Close (M)</button></div><div class="bmb"><canvas id="bmc" width="900" height="900"></canvas><div class="bml" id="bml"></div></div></div>';document.body.appendChild(bigM);
+const bmc=bigM.querySelector('#bmc'),bx2=bmc.getContext('2d');let bmT=0;
+function bigMapOpen(){return !bigM.hidden}
+function openBigMap(){bigM.hidden=false;if(document.exitPointerLock&&locked)document.exitPointerLock();for(const k in keys)keys[k]=false;drawMapImg();drawBigMap()}
+function closeBigMap(){bigM.hidden=true}
+bigM.querySelector('#bmClose').onclick=closeBigMap;
+function drawBigMap(){const Z=bmc.width,sc=Z/W,g=bx2;g.imageSmoothingEnabled=true;g.fillStyle='#14130f';g.fillRect(0,0,Z,Z);g.drawImage(mapC,0,0,Z,Z);
+  if(LAND<W){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(LAND*sc,0,(W-LAND)*sc,LAND*sc);g.fillRect(0,LAND*sc,Z,(W-LAND)*sc);g.strokeStyle='#ff4d1a';g.lineWidth=3;g.setLineDash([10,6]);g.strokeRect(1,1,LAND*sc-2,LAND*sc-2);g.setLineDash([])}
+  g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=1;for(let k=32;k<W;k+=32){g.beginPath();g.moveTo(k*sc,0);g.lineTo(k*sc,Z);g.moveTo(0,k*sc);g.lineTo(Z,k*sc);g.stroke()}
+  const lbl=(t,x,y,col)=>{g.font='bold 13px Barlow,Arial';const w=g.measureText(t).width+10;g.fillStyle='rgba(20,18,15,.82)';g.fillRect(x-w/2,y-9,w,18);g.fillStyle=col||'#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+1)};
+  const box=(r,col,dash)=>{g.strokeStyle=col;g.lineWidth=2.5;if(dash)g.setLineDash([6,4]);g.strokeRect(r.x0*sc,r.z0*sc,(r.x1-r.x0)*sc,(r.z1-r.z0)*sc);g.setLineDash([])};
+  for(const r of[PAD,POND])box(r,'#ff8a2a');g.strokeStyle='#ff8a2a';g.beginPath();g.arc(LOT.x*sc,LOT.z*sc,LOT.r*sc,0,7);g.stroke();
+  for(const j of JOBS){if(!j.at||done[j.id])continue;const lk=jobLocked(j);g.fillStyle=lk?'#777':'#ff8a2a';g.beginPath();g.arc(j.at[0]*sc,j.at[1]*sc,6,0,7);g.fill();lbl(j.name+(lk?' (locked)':''),j.at[0]*sc,j.at[1]*sc-16,lk?'#aaa':'#ffb347')}
+  for(const o of OFF){box(o,o.acc?'#7dff7d':'rgba(125,255,125,.5)',!o.acc);if(o.acc)lbl(`${OTN[o.tp]} ${Math.round((o.p||0)*100)}%`,(o.x0+o.x1)/2*sc,o.z0*sc-12,'#7dff7d')}
+  g.fillStyle='#1f6a34';g.fillRect((SB.x-SB.hw)*sc,(SB.z-SB.hd)*sc,SB.hw*2*sc,SB.hd*2*sc);lbl('$ Valley Dealer',SB.x*sc,(SB.z-SB.hd)*sc-12,'#7fd87f');
+  lbl('Quarry',QUARRY.x*sc,QUARRY.z*sc,'#ddd');lbl('Yard',YARD.x*sc,(YARD.z+4)*sc,'#ddd');
+  const ic={dozer:'#ffc21a',exc:'#ffc21a',truck:'#ff7a1a',bike:'#e33',tractor:'#3a7bd5',wloader:'#ffc21a',pickup:'#c0392b',trailer:'#d35400',roller:'#ffc21a'};
+  for(const k of VK){const v=V[k];if(!v.owned)continue;const x=v.x*sc,y=v.z*sc;g.save();g.translate(x,y);g.rotate(-v.yaw);g.fillStyle=ic[k];g.strokeStyle='#000';g.lineWidth=1.5;g.fillRect(-5,-7,10,14);g.strokeRect(-5,-7,10,14);g.fillStyle='#000';g.fillRect(-3,4,6,3);g.restore()}
+  for(const R of remotes.values()){if(!R.init)continue;g.fillStyle=R.c||'#3fa7ff';g.beginPath();g.arc(R.x*sc,R.z*sc,7,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();lbl(rName(R)||'Player',R.x*sc,R.z*sc-16,R.c||'#9cf')}
+  const me=cur?V[cur]:P,yw=cur?V[cur].yaw:P.yaw;g.save();g.translate(me.x*sc,me.z*sc);g.rotate(-yw);g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=2;g.beginPath();g.moveTo(0,13);g.lineTo(9,-9);g.lineTo(0,-4);g.lineTo(-9,-9);g.closePath();g.fill();g.stroke();g.restore();lbl('You',me.x*sc,me.z*sc-20,'#fff');
+  $('#bmTitle').textContent=(typeof SLOTNAME!='undefined'&&mode=='solo'?SLOTNAME:'Dig Valley')+' · '+MAP.name;$('#bmSub').textContent=`Unlocked land ${LAND} × ${LAND} m of ${W} × ${W} m · ${clock()}`;
+  $('#bml').innerHTML='<div><i style="background:#fff;border-radius:0"></i>You</div><div><i style="background:#ffc21a"></i>Your machines</div><div><i style="background:#3fa7ff;border-radius:50%"></i>Other players</div><div><i style="background:#ff8a2a"></i>Contracts</div><div><i style="background:#7dff7d"></i>Job offers</div><div><i style="background:#1f6a34"></i>Valley Dealer</div><div><i style="background:rgba(0,0,0,.55);border:1px dashed #ff4d1a"></i>Locked land</div>'}
+
 // ---------- HUD
-const HELP={foot:['On foot',[['W A S D','Walk'],['Shift','Run'],['Space','Jump'],['Mouse','Look around'],['E','Enter vehicle / use shop counter'],['Tab','Next vehicle'],['P','Shop (inside the Valley Dealer)'],['T','Chat (multiplayer)'],['Esc','Menu / contracts']]],
-  dozer:['Dozer',[['W A S D','Drive'],['J N','Raise / lower blade'],['LMB + ↕','Blade height'],['Enter','Engine on / off'],['F','Lights'],['C','Cab / outside camera'],['E','Get out'],['Tab','Next vehicle']]],
-  exc:['Excavator',[['W A S D','Drive'],['LMB + ↔','Swing'],['LMB + ↕','Stick out / in'],['RMB + ↕','Boom up / down'],['RMB + ↔','Curl / dump bucket'],['J N','Boom up / down'],['K M','Curl in / dump'],['Shift + J N','Swing'],['Shift + K M','Stick out / in'],['C','Camera'],['E','Get out']]],
-  truck:['Dump truck',[['W A S D','Drive'],['I','Unload (tip the bed)'],['Q','Hitch / unhitch trailer'],['Shift + I','Tip the trailer'],['Enter','Engine on / off'],['F','Lights'],['C','Cab / outside camera'],['E','Get out'],['Tab','Next vehicle']]],
-  tractor:['Tractor + front loader',[['W A S D','Drive'],['J N','Loader arm up / down'],['K M','Curl / tip bucket'],['LMB + ↕','Loader arm'],['RMB + mouse','Bucket tilt'],['Q','Attach / detach trailer'],['I','Tip the trailer'],['Enter','Engine on / off'],['F','Lights'],['C','Camera'],['E','Get out']]],
-  wloader:['Wheel loader',[['W A S D','Drive'],['J N','Arm up / down'],['K M','Curl / tip bucket'],['LMB + ↕','Arm'],['RMB + mouse','Bucket tilt'],['Enter','Engine on / off'],['F','Lights'],['C','Camera'],['E','Get out']]],
-  roller:['Roller',[['W A S D','Drive · rolling flattens and packs the dirt'],['Enter','Engine on / off'],['F','Lights'],['C','Camera'],['E','Get out']]],
-pickup:['Pickup',[['W A S D','Drive'],['Q','Attach / detach trailer'],['I','Tip the trailer'],['Enter','Engine on / off'],['F','Lights'],['C','Camera'],['E','Get out']]],
+const HELP={foot:['On foot',[['W A S D','Walk'],['Shift','Run'],['Space','Jump'],['Mouse','Look around'],['E','Enter vehicle / use shop counter'],['Tab','Next vehicle'],['P','Shop (inside the Valley Dealer)'],['T','Chat (multiplayer)'],['M','Map'],['F5','Camera: first person / behind / front'],['Esc','Menu / contracts']]],
+  dozer:['Dozer',[['W A S D','Drive'],['J N','Raise / lower blade'],['LMB + ↕','Blade height'],['Enter','Engine on / off'],['F','Lights'],['C / F5','Cab / outside camera'],['E','Get out'],['Tab','Next vehicle']]],
+  exc:['Excavator',[['W A S D','Drive'],['LMB + ↔','Swing'],['LMB + ↕','Stick out / in'],['RMB + ↕','Boom up / down'],['RMB + ↔','Curl / dump bucket'],['J N','Boom up / down'],['K ,','Curl in / dump'],['Shift + J N','Swing'],['Shift + K ,','Stick out / in'],['C / F5','Camera'],['E','Get out']]],
+  truck:['Dump truck',[['W A S D','Drive'],['I','Unload (tip the bed)'],['Q','Hitch / unhitch trailer'],['Shift + I','Tip the trailer'],['Enter','Engine on / off'],['F','Lights'],['C / F5','Cab / outside camera'],['E','Get out'],['Tab','Next vehicle']]],
+  tractor:['Tractor + front loader',[['W A S D','Drive'],['J N','Loader arm up / down'],['K ,','Curl / tip bucket'],['LMB + ↕','Loader arm'],['RMB + mouse','Bucket tilt'],['Q','Attach / detach trailer'],['I','Tip the trailer'],['Enter','Engine on / off'],['F','Lights'],['C / F5','Camera'],['E','Get out']]],
+  wloader:['Wheel loader',[['W A S D','Drive'],['J N','Arm up / down'],['K ,','Curl / tip bucket'],['LMB + ↕','Arm'],['RMB + mouse','Bucket tilt'],['Enter','Engine on / off'],['F','Lights'],['C / F5','Camera'],['E','Get out']]],
+  roller:['Roller',[['W A S D','Drive · rolling flattens and packs the dirt'],['Enter','Engine on / off'],['F','Lights'],['C / F5','Camera'],['E','Get out']]],
+pickup:['Pickup',[['W A S D','Drive'],['Q','Attach / detach trailer'],['I','Tip the trailer'],['Enter','Engine on / off'],['F','Lights'],['C / F5','Camera'],['E','Get out']]],
   bike:['Dirt bike',[['W S','Throttle / brake'],['A D','Steer'],['Enter','Engine on / off'],['C','Helmet / chase camera'],['E','Get off'],['Tab','Next vehicle']]]};
 const kb=s=>s.split(' ').map(w=>w=='+'?'+':`<kbd>${w}</kbd>`).join('');
 function drawHelp(){const[t,rows]=HELP[cur||'foot'];$('#helpw').innerHTML=`<div class="t"><span>${t}</span><small><kbd>F1</kbd> ${helpMin?'show':'hide'}</small></div>`+(helpMin?'':`<div class="kr">${rows.map(([a,b])=>`<span>${kb(a)}</span><span>${b}</span>`).join('')}</div>`);
@@ -1183,9 +1209,13 @@ $('#bYes').onclick=()=>{try{localStorage.removeItem(SK)}catch(e){}skipSave=true;
 function requestLock(){if(isTouch||!started)return;try{const r=cv.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===cv});
 function press(c){
+  if(c=='Escape'&&bigMapOpen()){closeBigMap();return}
+  if(c=='KeyM'&&started&&!menuOpen()){if(bigMapOpen())closeBigMap();else openBigMap();return}
+  if(bigMapOpen())return;
   if(c=='Escape'){if(menuOpen())closeMenu();else if(started&&!locked)openMenu();return}
   if(!started||menuOpen())return;
   if(c=='KeyT'){openChat();return}
+  if(c=='F5'){if(cur){camMode=camMode=='out'?'front':camMode=='front'?'in':'out';toast(camMode=='out'?'Camera: behind':camMode=='front'?'Camera: front':'Camera: cab')}else{FV=FV=='first'?'back':FV=='back'?'front':'first';toast(FV=='first'?'Camera: first person':FV=='back'?'Camera: behind you':'Camera: in front of you')}lookYaw=0;lookPitch=-.08;return}
   if(c=='KeyP'){if(atShop())openMenu('tS');else toast('Walk into the Valley Dealer building to shop');return}
   if(c=='F1'){helpMin=!helpMin;drawHelp();return}
   if(c=='Digit9'){showMini=!showMini;return}
@@ -1193,13 +1223,13 @@ function press(c){
   if(c=='Tab'){const own=VK.filter(k=>V[k].owned&&!V[k].spec.nodrive);if(!own.length)return;const i=own.indexOf(cur),n=own[(i+(SH()?-1:1)+own.length)%own.length];if(cur)V[cur].engine=false;enter(n);return}
   if(!cur){if(c=='Space'&&P.gr){P.vy=4.2;P.gr=false}return}
   const v=V[cur];
-  if(c=='KeyC'){camMode=camMode=='out'?'in':'out';lookYaw=0;lookPitch=-.08}
+  if(c=='KeyC'){camMode=camMode=='in'?'out':'in';lookYaw=0;lookPitch=-.08}
   else if(c=='Enter'||c=='NumpadEnter'){if(v.engine){v.engine=false;sfx('click')}else startEngine(v)}
   else if(c=='KeyF'){setLights(v,!v.lights);sfx('click')}
   else if(c=='KeyQ'){hitchToggle()}
   else if(c=='KeyI'&&V.trailer.hitched===cur&&(cur!='truck'||SH()||LS(v.ld)<=.05||V.trailer.tipping)){const t=V.trailer;if(t.tipping)t.tipping=false;else if(LS(t.ld)>.05){t.tipping=true;sfx('dump')}else toast('The trailer is empty')}
   else if(c=='KeyI'&&cur=='truck'){if(v.tipping){v.tipping=false}else if(LS(v.ld)>.05&&V.trailer.hitched=='truck')toast('Unhitch the trailer (Q) before tipping the truck bed, or Shift+I tips the trailer');else if(LS(v.ld)>.05){startEngine(v);v.tipping=true;sfx('dump')}else toast('Nothing to unload — load it with the excavator')}}
-addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab','F1'].includes(e.code))e.preventDefault();if(!keys[e.code])press(e.code);keys[e.code]=true});
+addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab','F1','F5'].includes(e.code)||(e.code=='KeyR'&&(e.ctrlKey||e.metaKey)&&started))e.preventDefault();if(!keys[e.code])press(e.code);keys[e.code]=true});
 addEventListener('keyup',e=>{keys[e.code]=false});addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(b.dataset.latch){keys[k]=!keys[k];b.classList.toggle('on',keys[k]);return}keys[k]=true;press(k)});['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>{if(!b.dataset.latch)keys[k]=false}))});
 let camYaw=0,camPitch=.38,camDist=14,lastX=null,lastY=null;
@@ -1472,12 +1502,13 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;fr++;
     tt+=dt;if(tuftDirty&&tt>.4){updTufts();refreshMarks();tt=0}
     st+=dt;if(st>1){st=0;for(const s of stakes)s.position.y=hAt(s.position.x,s.position.z);if(!raining)recolor()}
     jt+=dt;if(jt>.5&&started){jt=0;checkJobs();if(xpDig>1){const n=Math.floor(xpDig);xpDig-=n;xpAdd(n*.5)}}svt+=dt;if(svt>30&&started){svt=0;save(true)}updPuffs(dt);updChunks(dt)}
-  V.bike.rd.visible=cur=='bike'&&camMode!='in';for(const k of['dozer','exc','truck','tractor','wloader','pickup','roller'])V[k].drv.g.visible=cur==k&&camMode!='in';for(const k of VK){const v=V[k];if(v.owned&&run){exhaust(v,dt);mudSpray(v,dt)}if(v.owned&&v.fx)v.fx(v,dt,{engine:v.engine,rip:k=='dozer'&&v.bh<-.5,air:v.air>0,bump:v.bump||0});v.bump=0}
+  {const sh=started&&!cur&&FV!='first';ME.g.visible=sh;if(sh){ME.g.position.set(P.x,P.y,P.z);ME.g.rotation.y=P.yaw;const mv=(K('KeyW')||K('KeyS')||K('KeyA')||K('KeyD'))&&P.gr?1:0;ME.amp+=(mv-ME.amp)*Math.min(1,dt*8);ME.pose(ME.amp>.05?'walk':'stand',P.bob*1.0,ME.amp*(K('ShiftLeft')?1.2:.85))}}V.bike.rd.visible=cur=='bike'&&camMode!='in';for(const k of['dozer','exc','truck','tractor','wloader','pickup','roller'])V[k].drv.g.visible=cur==k&&camMode!='in';for(const k of VK){const v=V[k];if(v.owned&&run){exhaust(v,dt);mudSpray(v,dt)}if(v.owned&&v.fx)v.fx(v,dt,{engine:v.engine,rip:k=='dozer'&&v.bh<-.5,air:v.air>0,bump:v.bump||0});v.bump=0}
   const v=cur&&V[cur];ring.visible=started&&cur=='exc';if(ring.visible){const e=V.exc;ring.position.set(e.tx,hAt(e.tx,e.tz)+.06,e.tz);ring.material.color.set(overBed(e.tx,e.tz)?'#5fd35f':'#ffc21a')}
   if(!started){orbit+=dt*.04;cam.position.set(64+Math.sin(orbit)*62,30,64+Math.cos(orbit)*62);cam.lookAt(64,6,64)}
+  else if(!v&&FV!='first'){const d=4.2,pp=cl(.28-P.pitch*.8,-.35,1.25),a=P.yaw+(FV=='back'?Math.PI:0);tv.set(P.x+Math.sin(a)*d*Math.cos(pp),P.y+1.5+d*Math.sin(pp),P.z+Math.cos(a)*d*Math.cos(pp));tv.y=Math.max(tv.y,hAt(tv.x,tv.z)+.4);cam.position.lerp(tv,1-Math.exp(-dt*10));cam.lookAt(P.x,P.y+1.45,P.z)}
   else if(!v){const b=Math.sin(P.bob)*.04;cam.position.set(P.x,P.y+1.65+b,P.z);tv.set(P.x+Math.sin(P.yaw)*Math.cos(P.pitch),P.y+1.65+b+Math.sin(P.pitch),P.z+Math.cos(P.yaw)*Math.cos(P.pitch));cam.lookAt(tv)}
   else if(camMode=='in'){const s=SEAT[cur];(cur=='exc'?v.hs:v.g).localToWorld(cam.position.set(s[0],s[1],s[2]));const yw=v.yaw+(cur=='exc'?v.swing:0)+lookYaw,pt=lookPitch+v.pitch;tv.set(cam.position.x+Math.sin(yw)*Math.cos(pt),cam.position.y+Math.sin(pt),cam.position.z+Math.cos(yw)*Math.cos(pt));cam.lookAt(tv);if(shake>0){shake=Math.max(0,shake-dt);cam.position.y+=(Math.random()-.5)*shake*.5}}
-  else{const dist=cur=='bike'?camDist*.7:cur=='truck'?camDist*1.2:cur=='exc'?camDist*1.1:camDist,a=v.yaw+Math.PI+camYaw;
+  else{const dist=cur=='bike'?camDist*.7:cur=='truck'?camDist*1.2:cur=='exc'?camDist*1.1:camDist,a=v.yaw+(camMode=='front'?0:Math.PI)+camYaw;
     tv.set(v.x+Math.sin(a)*dist*Math.cos(camPitch),v.y+1.6+dist*Math.sin(camPitch),v.z+Math.cos(a)*dist*Math.cos(camPitch));cam.position.lerp(tv,1-Math.exp(-dt*6));
     cam.position.y=Math.max(cam.position.y,hAt(cam.position.x,cam.position.z)+1.2);cam.lookAt(v.x,v.y+1.6,v.z);if(shake>0){shake=Math.max(0,shake-dt);cam.position.y+=(Math.random()-.5)*shake;cam.position.x+=(Math.random()-.5)*shake}}
   sky.position.copy(cam.position);const fc=started?(v||P):{x:64,z:64};if(started&&!paused)dayStep(dt);else if(!started)dayStep(0);skyU.tm.value+=dt;sun.position.set(fc.x+LD.x*80,Math.max(4,LD.y*80),fc.z+LD.z*80);sun.target.position.set(fc.x,0,fc.z);
@@ -1486,7 +1517,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;fr++;
     const wx=cx+rbase[j],wy=cy+rbase[j+1],wz=cz+rbase[j+2];let hid=false;for(const c of cov){if(wy<c.y&&Math.abs(wx-c.x)<c.hw&&Math.abs(wz-c.z)<c.hd&&(c.yaw==null||true)){if(c.yaw!=null){const dx=wx-c.x,dz=wz-c.z,lx=dx*Math.cos(c.yaw)-dz*Math.sin(c.yaw),lz=dx*Math.sin(c.yaw)+dz*Math.cos(c.yaw);if(Math.abs(lx)>c.lw||Math.abs(lz)>c.ld)continue}hid=true;break}}rpos[j+1]=hid?-5000:rbase[j+1]}
     rgeo.attributes.position.needsUpdate=true;rpts.position.copy(cam.position)}
   const proj=(e,x,z,yo,show)=>{tv.set(x,hAt(x,z)+yo,z).project(cam);const vis=show&&tv.z<1&&Math.abs(tv.x)<1.1&&Math.abs(tv.y)<1.1;e.style.display=vis?'block':'none';if(vis){e.style.left=(tv.x+1)/2*innerWidth+'px';e.style.top=(1-tv.y)/2*innerHeight+'px'}};
-  JOBS.forEach((j,n)=>{if(!j.at||jobLocked(j)){tagEls[n].style.display='none';return}proj(tagEls[n],j.at[0],j.at[1],3,started);tagEls[n].classList.toggle('ok',!!done[j.id])});proj(qTag,QUARRY.x,QUARRY.z,2.5,started);if(fr%10==0)drawJobsHud();for(const o of OFF){const t=offTags.get(o.id);if(t){const tx=`${OTN[o.tp]} · ${Math.round((o.p||0)*100)}% · $${o.pay}`;if(t.textContent!==tx)t.textContent=tx;proj(t,(o.x0+o.x1)/2,(o.z0+o.z1)/2,3,started)}}proj(shopTag,SB.x,SB.z,7.5,started&&!inShop(P.x,P.z));if(fr%60==1)shopFloor();if(!cur&&fr%2==0){const c=shopB.clerk;c.g.rotation.y=Math.atan2(P.x-(SB.x+1.4),P.z-(SB.z-SB.hd+.75))*(inShop(P.x,P.z)?1:0)}
+  JOBS.forEach((j,n)=>{if(!j.at||jobLocked(j)){tagEls[n].style.display='none';return}proj(tagEls[n],j.at[0],j.at[1],3,started);tagEls[n].classList.toggle('ok',!!done[j.id])});proj(qTag,QUARRY.x,QUARRY.z,2.5,started);if(fr%10==0)drawJobsHud();if(bigMapOpen()&&fr%15==0)drawBigMap();for(const o of OFF){const t=offTags.get(o.id);if(t){const tx=`${OTN[o.tp]} · ${Math.round((o.p||0)*100)}% · $${o.pay}`;if(t.textContent!==tx)t.textContent=tx;proj(t,(o.x0+o.x1)/2,(o.z0+o.z1)/2,3,started)}}proj(shopTag,SB.x,SB.z,7.5,started&&!inShop(P.x,P.z));if(fr%60==1)shopFloor();if(!cur&&fr%2==0){const c=shopB.clerk;c.g.rotation.y=Math.atan2(P.x-(SB.x+1.4),P.z-(SB.z-SB.hd+.75))*(inShop(P.x,P.z)?1:0)}
   hud();mt2+=dt;if(mt2>3){mt2=0;drawMapImg()}if(showMini&&!isTouch&&fr%2==0)drawMini();
   if(toastT>0){toastT-=dt;if(toastT<=0)$('#toast').style.opacity=0}
   ren.render(scene,cam);requestAnimationFrame(frame)}
