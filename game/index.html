@@ -1974,7 +1974,7 @@ function musSched(t){const e=MUS.e,bi=Math.floor(e/8)%(SONG.length*4),sec=SONG[M
   if(full){if(k==0||k==4)mKick(t,.22);if(k==2||k==6)mNoise(t,1900,.7,.13,.07);mNoise(t,7000,.6,.035,k%2?.035:.018,'highpass')}
   const sIdx=Math.floor(bi/4);if((sIdx>=2)&&(k==1||k==3||k==6)&&Math.random()<.55){const c=PENTA.indexOf(MUS.lead);let j=cl((c<0?4:c)+((Math.random()*5)|0)-2,0,PENTA.length-1);if(ch[2].some(n=>(n-PENTA[j])%12==0)||Math.random()<.5)MUS.lead=PENTA[j];mNote(t+hum,pluckBuf(MUS.lead+12,1),.26,.35)}
   MUS.e++;if(k==7)MUS.bar++}
-function musStep(){if(!AE)return;musInit();const t=AC.currentTime,tgt=GS.music<=.001?0:GS.music*(started?(paused?.55:.3):.85);MUS.g.gain.setTargetAtTime(tgt*.9,t,.6);if(tgt<=0){MUS.next=t+.2;return}if(MUS.next<t-.1)MUS.next=t+.05;while(MUS.next<t+.3){musSched(MUS.next);MUS.next+=ET}}
+function musStep(){if(!AE)return;musInit();const t=AC.currentTime,tgt=GS.music<=.001||!started?0:GS.music*(paused?.55:.3);MUS.g.gain.setTargetAtTime(tgt*.9,t,.6);if(tgt<=0){MUS.next=t+.2;return}if(MUS.next<t-.1)MUS.next=t+.05;while(MUS.next<t+.3){musSched(MUS.next);MUS.next+=ET}}
 addEventListener('pointerdown',()=>{if(!AC){initAudio();}if(AC&&AC.state=='suspended')AC.resume()},true);addEventListener('keydown',()=>{if(!AC)initAudio();if(AC&&AC.state=='suspended')AC.resume()},true);
 // ---- title screen flyover
 const FLY={a:0};function flyStep(dt){FLY.a+=dt*.035;const cx=LAND*.5,cz=LAND*.5,R=LAND*.55,x=cx+Math.cos(FLY.a)*R,z=cz+Math.sin(FLY.a)*R;cam.position.set(x,Math.max(hAt(cl(x,1,LAND-1),cl(z,1,LAND-1)),hAt(cx,cz))+22+Math.sin(FLY.a*1.7)*5,z);cam.lookAt(cx+Math.cos(FLY.a+1.2)*14,hAt(cx,cz)+2,cz+Math.sin(FLY.a+1.2)*14)}

@@ -1,7 +1,7 @@
 {
- "version": 21,
+ "version": 22,
  "files": {
-  "index.html": "cfb50db4e3092f4f98fddf4874ff85b687bd797465a95648a27e440842935610",
+  "index.html": "743c2b4b67a912600f6b263181b9d6d3979b19506383e457c548f50f64db935d",
   "three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
   "mqtt.min.js": "75edc7f9be6a86d5ed6e6dcb76037df682b289fa5db2cd2d927a61608f95b546"
  }
