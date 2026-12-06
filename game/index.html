@@ -1734,7 +1734,7 @@ function msg(t){$('#jmsg').textContent=t}
 function busy(on){['bSolo','bHost','bJoin','bJoinGo'].forEach(i=>{$('#'+i).disabled=on||((i=='bHost'||i=='bJoin'||i=='bJoinGo')&&!ROOM&&!DESK)})}
 function randCode(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ';let s='';for(let k=0;k<4;k++)s+=L[Math.random()*L.length|0];return s}
 function startGame(){setTimeout(tutStart,1200);started=true;document.body.classList.add('on');$('#start').hidden=true;initAudio();if(AC&&AC.state=='suspended')AC.resume();requestLock();drawHelp();updPlayers();
-  $('#gameInfo').textContent=mode=='host'&&DESK?`You're hosting on ${deskIps.join(' or ')||'this PC'} (port 7777). Friends on your Wi-Fi click your game in Join game. Over the internet, forward TCP port 7777 on your router or use a LAN VPN like Radmin VPN, ZeroTier or Tailscale, then they type your address.`:mode=='host'?`You're hosting. Game code: ${gcode}. Friends pick Join game and enter it, or click your game in their list.`:mode=='join'?`You're in game ${gcode}. The host's valley is saved on their side.`:'Single player. Your valley is saved in this browser.'}
+  $('#gameInfo').textContent=mode=='host'?`You're hosting${hostCode?` with join code ${hostCode}`:''}. Friends press Join game and click your valley in the list.`:mode=='join'?`You're in a friend's valley. The host's valley is saved on their side.`:'Single player. Your valley is saved on this computer.'}
 function playSolo(){busy(true);mode='solo';loadSolo();finishWorld();startGame()}
 
 // ---------- desktop hosting help: address + firewall
