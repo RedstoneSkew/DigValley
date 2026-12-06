@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dig Valley</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
@@ -108,6 +108,25 @@ body:not(.on) .plate:not(#upd),body:not(.on) #pad{display:none!important}
 .cstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}.cs{background:#1d1b18;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.cs b{display:block;font:800 24px "Barlow Condensed",sans-serif}.cs span{font-size:12px;opacity:.75}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.ca{display:flex;gap:10px;align-items:center;background:#1d1b18;border:1px solid var(--line);border-radius:10px;padding:8px 10px;opacity:.5}.ca.on{opacity:1;border-color:#ffc21a}.ca i{font-style:normal;font-size:24px;color:#ffc21a}.ca b{display:block}.ca span{font-size:12px;opacity:.8}
 #joinPane label[for=code],#joinPane #code,#joinPane #jpass,#joinPane #bJoinGo{display:none!important}#joinPane:not([hidden]){display:flex;flex-direction:column}#joinPane>.jr{order:2;margin-top:10px}
+#tc{position:fixed;inset:0;z-index:6;pointer-events:none;display:none}
+body.touch.on #tc{display:block}
+#tc *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+#tcJoy{position:absolute;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:rgba(20,18,16,.28);border:2px solid rgba(255,255,255,.55);display:none}
+#tcJoy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,194,26,.85);border:2px solid #000;box-shadow:0 3px 0 #000}
+#tcJoyHint{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:120px;height:120px;border-radius:50%;border:2px dashed rgba(255,255,255,.45);display:grid;place-items:center;color:#fff;font:700 13px Barlow,sans-serif;text-shadow:0 1px 2px #000;text-align:center;line-height:1.1}
+#tcBtns{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,64px);gap:7px;direction:rtl;pointer-events:none}
+#tcTop{position:absolute;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;pointer-events:none}
+#tc button{pointer-events:auto;direction:ltr;min-height:0;height:56px;padding:0 4px;border-radius:12px;font:800 14px/1.05 "Barlow Condensed",sans-serif;background:rgba(242,234,216,.82);color:#1f1d1a;border:2px solid #000;box-shadow:0 3px 0 #000;opacity:.92}
+#tc button.w2{grid-column:span 2}
+#tc button.or{background:rgba(255,194,26,.9)}
+#tc button.on,#tc button:active{background:#ff8a1a;color:#fff;transform:translateY(2px);box-shadow:0 1px 0 #000}
+#tcTop button{height:38px;width:76px;padding:0 6px;font-size:14px}
+#tcRot{position:fixed;inset:0;z-index:90;background:rgba(14,12,10,.9);color:#fff;display:none;place-items:center;text-align:center;font:700 20px Barlow,sans-serif;padding:30px}
+#tcRot b{display:block;font:800 34px "Barlow Condensed",sans-serif;color:var(--hv);margin-bottom:8px}
+#bFull{display:none}body.touch #bFull{display:inline-flex}
+@media (pointer:coarse){#pad{display:none!important}}
+body.touch{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body.touch.on .plate,body.touch.on #tags,body.touch.on #toast{pointer-events:none}body.touch.on .plate button,body.touch.on .plate input,body.touch.on .plate a,body.touch.on .plate select{pointer-events:auto}body.touch #helpw,body.touch #lockhint,body.touch #cross,body.touch .ctl{display:none!important}body.touch .sg{grid-template-columns:1fr}body.touch #speedo{right:auto;left:50%;bottom:6px;transform:translateX(-50%) scale(.72);transform-origin:bottom center}
+@media (max-height:520px){.card{padding:14px}.card h1{font-size:clamp(36px,9vh,60px)}.tagl{font-size:15px}.stripe{margin:8px 0;height:10px}button.big{min-height:46px;font-size:20px;padding:6px 12px}.col{gap:7px;margin-top:8px}#start{padding-left:2vw}body.touch #topr{transform:scale(.8);transform-origin:top right}}
 </style></head><body>
 <canvas id="c"></canvas>
 <div class="plate" id="helpw"></div>
@@ -680,7 +699,7 @@ function rollerWork(v,dt,ctl){const sp=Math.abs(v.speed);v.vib=v.engine&&sp>.15;
 function bedTarget(x,z){for(const k of['truck','trailer']){const v=V[k];if(!v.owned||v.tipping)continue;const c=k=='truck'?1.25:.2;if(Math.hypot(x-(v.x-Math.sin(v.yaw)*c),z-(v.z-Math.cos(v.yaw)*c))<(k=='truck'?2.4:2.6))return v}return null}
 function loadInto(tr,r){const room=Math.max(0,(tr.cap||8)-LS(tr.ld)),f=Math.min(1,room/(r[0]+r[1]+r[2]||1));tr.ld.t+=r[0]*f;tr.ld.c+=r[1]*f;tr.ld.g+=r[2]*f;r[0]*=1-f;r[1]*=1-f;r[2]*=1-f}
 function loaderWork(v,dt,ctl){const p=LP[v.key];
-  if(ctl){const ar=(K('KeyJ')?1:0)-(K('KeyN')?1:0),tl=(K('KeyK')?1:0)-(K('Comma')?1:0);v.arm+=ar*.45*dt-tool.L[1]*.003;v.tilt+=tl*1.3*dt-tool.R[0]*.005-tool.R[1]*.006-tool.L[0]*.004;if(ar||tl||tool.L[1]||tool.R[0]||tool.R[1]||tool.L[0])v.work=Math.max(v.work,.6)}
+  if(ctl){const ar=(K('KeyJ')?1:0)-(K('KeyN')?1:0),tl=(K('KeyK')?1:0)-(K('Comma')?1:0);v.arm+=(ar*.45*dt-tool.L[1]*.003)/(1+LS(v.ld)*(ar>0||tool.L[1]<0?.25:0));v.tilt+=tl*1.3*dt-tool.R[0]*.005-tool.R[1]*.006-tool.L[0]*.004;if(ar||tl||tool.L[1]||tool.R[0]||tool.R[1]||tool.L[0])v.work=Math.max(v.work,.6)}
   v.arm=cl(v.arm,0,1);v.tilt=cl(v.tilt,-1,1);v.work*=Math.max(0,1-dt*3);
   const ang=p.a0+(p.a1-p.a0)*v.arm,ey=p.py+p.L*Math.sin(ang),ez=p.pz+p.L*Math.cos(ang),fx=Math.sin(v.yaw),fz=Math.cos(v.yaw),sx=Math.cos(v.yaw),sz=-Math.sin(v.yaw);
   const bottom=v.y+ey-.08+Math.tan(v.pitch)*ez,L=LS(v.ld);
@@ -986,7 +1005,7 @@ function setMute(m){muted=m;if(AE)AE.ms.gain.setTargetAtTime(volGain(),AC.curren
 const VK=['dozer','exc','truck','bike','tractor','wloader','pickup','trailer','roller'];
 let FV='first',money=0,cur=null,best=0,started=false,paused=false,shake=0,camMode='out',lookYaw=0,lookPitch=-.08,showMini=true,helpMin=false,locked=false;const done={};
 const P={x:YARD.x-4,z:YARD.z+8,y:0,vy:0,yaw:Math.PI,pitch:-.12,gr:true,bob:0};
-const keys={},K=c=>!!keys[c],SH=()=>K('ShiftLeft')||K('ShiftRight'),tool={L:[0,0],R:[0,0]};
+const TIN={x:0,y:0,on:false},keys={},K=c=>!!keys[c],SH=()=>K('ShiftLeft')||K('ShiftRight'),tool={L:[0,0],R:[0,0]};
 const isTouch=matchMedia('(pointer:coarse)').matches;
 let toastT=0;function toast(s){const t=$('#toast');t.textContent=s;t.style.opacity=1;toastT=2.4}
 function earn(n,why){money+=n;toast(`+$${n} ${why}`)}
@@ -1007,50 +1026,105 @@ function ruts(v,dt){if(Math.abs(v.speed)<.2||v.air>0)return;const sp=v.spec,fx=M
     if(depth<tgt){const d=Math.min(tgt-depth,dt*Math.abs(v.speed)*.04*(1+(drv?spin*3:0))+dt*.004);const ld={t:0,c:0,g:0};cut(i,d,ld,false);put(l,ld.t/2,ld.c/2,ld.g/2);put(r,ld.t/2,ld.c/2,ld.g/2)}
     if(drv&&!sp.tracked&&(spin>.3||(Math.abs(v.thr)>0&&Math.abs(v.speed)>2.5))&&Math.random()<dt*(4+spin*14)){const col=grav[i]>.04?PAL.grav:w>.4?MUD:surf[i]==1?PAL.clay:PAL.top;chunks(x,hAt(x,z)+.15,z,-fx*Math.sign(v.speed)*(2+Math.abs(v.speed)*.3),-fz*Math.sign(v.speed)*(2+Math.abs(v.speed)*.3),col,1+(spin>.3?2:0))}}
   for(const r of rocks){if(r.r>.6||r.sink>=r.r*.6)continue;const dx=r.x-v.x,dz=r.z-v.z;if(Math.abs(dx)>3.5||Math.abs(dz)>3.5)continue;for(const[a,b]of pts){const x=v.x+sx*a+fx*b,z=v.z+sz*a+fz*b;if(Math.hypot(x-r.x,z-r.z)<r.r*.8){const c=cellAt(r.x,r.z),w=Math.min(1,wet[c]);r.sink=Math.min(r.r*.6,r.sink+dt*(.02+.12*w)*load*(sp.tracked?1.5:1));break}}}}
+// ---------- realistic machine physics: mass, grip, engine force, grade, rolling resistance, side slip, springs, ballistics, rollover
+const GRAV=9.81,TOWFEE=50;
+const PHY={dozer:{cg:.95,ht:.88,k:260,z:.75,mu:.88,kp:.004,kr:.003},exc:{cg:1.2,ht:1.05,k:230,z:.7,mu:.88,kp:.004,kr:.003},truck:{cg:1.25,ht:.9,k:95,z:.36,mu:.74,kp:.014,kr:.011},bike:{cg:.65,ht:0,k:70,z:.32,mu:.8,kp:0,kr:0},
+  tractor:{cg:1.0,ht:.95,k:110,z:.4,mu:.72,kp:.012,kr:.01},wloader:{cg:1.2,ht:1.05,k:125,z:.42,mu:.74,kp:.012,kr:.01},pickup:{cg:.72,ht:.85,k:80,z:.33,mu:.78,kp:.016,kr:.013},roller:{cg:1.05,ht:.85,k:200,z:.6,mu:.7,kp:.006,kr:.005},trailer:{cg:1.1,ht:1,k:110,z:.4,mu:.7,kp:0,kr:0}};
+const CDA={pickup:2.4,bike:.6,truck:7,tractor:4.5,wloader:6,dozer:6,exc:7,roller:5};
+function vMass(v){let m=MASS[v.key]*1000+LS(v.ld)*1600;const t=V.trailer;if(t&&t.owned&&t.hitched==v.key)m+=MASS.trailer*1000+LS(t.ld)*1600;return m}
+function vCG(v){const p=PHY[v.key]||PHY.truck,L=LS(v.ld);let h=p.cg;
+  if(v.key=='truck'){const f=L/(v.cap||8);h+=.35*f+(v.tip||0)*.9*(.35+.65*f)}
+  else if(v.key=='exc')h+=cl(((v.by||0)-v.y)/7,-.3,1)*.35+L*.08;
+  else if(typeof LP!='undefined'&&LP[v.key])h+=(v.arm||0)*.55+L*.12;
+  else if(v.key=='dozer')h+=Math.max(0,v.bh||0)*.15;
+  return h}
+function vShift(v){if(v.key!='exc')return[0,0];const L=LS(v.ld),mo=(L*1600+350)*(v.reach||5)*.5/vMass(v);return[mo*Math.sin(v.swing||0),mo*Math.cos(v.swing||0)]}
+function vSurf(v,ci){const sp=v.spec,wt=Math.min(1,wet[ci]+(water[ci]>.08?.5:0)),g=grav[ci]>.08,P=PHY[v.key]||PHY.truck;
+  let mu=P.mu*(v.grip||1)*(1-wt*(sp.tracked?.28:g?.2:.55));if(water[ci]>.3)mu*=.75;
+  let rr=(g?.025:.055)+wt*(sp.tracked?.06:.13)+(sp.tracked?.04:0);if(water[ci]>.3)rr+=.12;return{mu,rr,wt,g}}
+function spr(v,x,xv,K,Z,tgt,dt){const a=K*(tgt-v[x])-2*Z*Math.sqrt(K)*v[xv];v[xv]+=a*dt;v[x]+=v[xv]*dt}
+function spillLoad(v,frac){const L=LS(v.ld);if(L<.02)return;const r=take(v.ld,L*frac),cs=cellsNear(v.x,v.z,1.6);if(!cs.length)return;cs.forEach(i=>put(i,r[0]/cs.length,r[1]/cs.length,r[2]/cs.length));emit(v.x,v.y+1,v.z,DUST,4,1.6,.6,2)}
+function vLand(v,imp,ci){if(imp<2.5)return;v.hv=(v.hv||0)-imp*.35;sfx(imp>5?'thud':'clank');if(v.key==cur)shake=Math.min(.6,imp*.06);emit(v.x,v.y+.2,v.z,wet[ci]>.4?MUD:DUST,Math.min(10,imp|0),1.5);
+  if(imp>6){if(v.key==cur)toast('Hard landing!');if(v.key!='bike'){spillLoad(v,cl((imp-6)*.08,0,.6));v.speed*=.7}}}
+function rollOver(v,dir){v.over={a:0,av:0,dir,base:v.roll,told:false};v.speed=0;v.vs=0;v.engine=false;if(v.tipping)v.tipping=false;spillLoad(v,.9);sfx('thud');sfx('clank');if(v.key==cur)shake=.6;emit(v.x,v.y+.5,v.z,DUST,10,2)}
+function overStep(v,dt){const o=v.over,sp=v.spec,P=PHY[v.key]||PHY.truck;o.av+=(Math.cos(o.a)*5+1)*dt;o.a=Math.min(Math.PI/2*.94,o.a+o.av*dt);if(o.a>=Math.PI/2*.94&&o.av>0){if(o.av>1.5){sfx('thud');if(v.key==cur)shake=.4}o.av=0}
+  if(!o.told&&v.key==cur){o.told=true;toast(`The ${v.name} rolled over! Press R to call a tow ($${TOWFEE}).`)}
+  const sx=Math.cos(v.yaw),sz=-Math.sin(v.yaw),side=-o.dir,ht=P.ht||sp.wid/2,g=groundAt(v.x+sx*ht*side,v.z+sz*ht*side);
+  const ox=sx*(ht*side-ht*side*Math.cos(o.a)),oz=sz*(ht*side-ht*side*Math.cos(o.a));v.y=g+ht*Math.sin(o.a);v.roll=o.base+o.dir*o.a;
+  v.g.position.set(v.x+ox,v.y,v.z+oz);v.g.rotation.order='YXZ';v.g.rotation.set(-v.pitch,v.yaw,v.roll)}
+function towV(v){if(!v||!v.over)return false;if(money<TOWFEE){toast(`A tow costs $${TOWFEE}. You need more money.`);return true}
+  money-=TOWFEE;let best=null,bs=1e9;const sp=v.spec;for(let r=0;r<=8;r+=2)for(let k=0;k<(r?8:1);k++){const a=k/8*6.283,x=cl(v.x+Math.sin(a)*r,4,LAND-4),z=cl(v.z+Math.cos(a)*r,4,LAND-4);
+    const fx=Math.sin(v.yaw),fz=Math.cos(v.yaw),sx=Math.cos(v.yaw),sz=-Math.sin(v.yaw),s1=Math.abs(groundAt(x+fx*sp.len/2,z+fz*sp.len/2)-groundAt(x-fx*sp.len/2,z-fz*sp.len/2))/sp.len,s2=Math.abs(groundAt(x+sx*sp.wid/2,z+sz*sp.wid/2)-groundAt(x-sx*sp.wid/2,z-sz*sp.wid/2))/sp.wid,sc=s1+s2*2+r*.01;if(sc<bs){bs=sc;best=[x,z]}}
+  v.over=null;v.x=best[0];v.z=best[1];v.roll=0;v.pitch=0;v.rr=v.pr=v.hv=v.hz=0;v.vs=0;v.speed=0;v.vy=0;v.air=0;v.y=groundAt(v.x,v.z);sfx('clunk');toast(`A tow truck put the ${v.name} back on its wheels (-$${TOWFEE})`);drive(v,.016,false);return true}
 function drive(v,dt,ctl){
-  const sp=v.spec;let thr=ctl?(K('KeyW')||K('ArrowUp')?1:0)-(K('KeyS')||K('ArrowDown')?1:0):0;const st=ctl?(K('KeyA')||K('ArrowLeft')?1:0)-(K('KeyD')||K('ArrowRight')?1:0):0;
+  const sp=v.spec,P=PHY[v.key]||PHY.truck;let thr=ctl&&!v.over?(K('KeyW')||K('ArrowUp')?1:0)-(K('KeyS')||K('ArrowDown')?1:0):0;let st=ctl&&!v.over?(K('KeyA')||K('ArrowLeft')?1:0)-(K('KeyD')||K('ArrowRight')?1:0):0;
+  if(ctl&&!v.over&&TIN.on){const ty=-TIN.y,tx=-TIN.x;thr=Math.abs(ty)<.18?0:Math.sign(ty)*Math.min(1,(Math.abs(ty)-.18)/.7);st=Math.abs(tx)<.12?0:Math.sign(tx)*Math.pow(Math.min(1,(Math.abs(tx)-.12)/.8),1.6)}
+  if(v.over){v.thr=0;overStep(v,dt);return}
   if(thr&&!v.engine)startEngine(v);if(!v.engine)thr=0;v.thr=thr;v.steer+=(st-v.steer)*Math.min(1,dt*6);
-  const ci0=cellAt(v.x,v.z),slUp=(hAt(v.x+Math.sin(v.yaw)*sp.len/2,v.z+Math.cos(v.yaw)*sp.len/2)-hAt(v.x-Math.sin(v.yaw)*sp.len/2,v.z-Math.cos(v.yaw)*sp.len/2))/sp.len*Math.sign(thr||1);
-  v.spin=!sp.tracked&&thr&&v.air<=0?cl(Math.max((Math.min(1,wet[ci0]+(water[ci0]>.08?.5:0))*(v.grip||1)-.45)*2,(slUp-.22)*4,0),0,1):0;
-  const ci=cellAt(v.x,v.z),onG=grav[ci]>.08,wt=Math.min(1,wet[ci]+(water[ci]>.08?.5:0))*(v.grip||1),trac=1-wt*(sp.tracked?.25:onG?.2:.6);
+  const ci=cellAt(v.x,v.z),S=vSurf(v,ci),onG=S.g,wt=S.wt,fx=Math.sin(v.yaw),fz=Math.cos(v.yaw),sx=Math.cos(v.yaw),sz=-Math.sin(v.yaw),hw=sp.wid/2,sp0=v.speed,yw0=v.yaw;
   let max=sp.max*(onG&&!sp.tracked?1.3:1)*(1-wt*(sp.tracked?.2:onG?.1:.45));if(water[ci]>.3)max*=.45;
-  if(v.key=='dozer')max*=1-.35*Math.min(1,LS(v.ld)/5);if(v.key=='truck')max*=1-.25*LS(v.ld)/8;
-  const acc=sp.acc*(v.key=='truck'?1-.35*LS(v.ld)/8:1),fx=Math.sin(v.yaw),fz=Math.cos(v.yaw),sp0=v.speed,yw0=v.yaw;
-  if(v.key=='truck'){const GS=[3.2,5.6,8,10.5,13,15.5];v.gear=v.gear||0;v.shiftT=Math.max(0,(v.shiftT||0)-dt);const rr=Math.abs(v.speed)/GS[v.gear];if(v.shiftT<=0){if(rr>.95&&v.gear<5&&thr>0){v.gear++;v.shiftT=.5;sfx('clunk');sfx('air')}else if(rr<.4&&v.gear>0)v.gear--}v.rpm=650+1500*cl(rr,0,1.05)+(thr&&Math.abs(v.speed)<.5?250:0);if(v.shiftT>0)thr=0}
-  if(v.air<=0){if(thr)v.speed+=thr*acc*trac*dt*(v.speed&&Math.sign(thr)!=Math.sign(v.speed)?2.2:1);else v.speed*=Math.max(0,1-dt*(sp.tracked?4:.9));
-    const sl=(hAt(v.x+fx*sp.len/2,v.z+fz*sp.len/2)-hAt(v.x-fx*sp.len/2,v.z-fz*sp.len/2))/sp.len;v.speed-=sl*7.5*dt*(sp.tracked?.6:1)*(v.engine||Math.abs(v.speed)>.2?1:0);
-    v.speed=cl(v.speed,-max*.45,max);v.yaw+=v.steer*sp.turn*dt*(sp.tracked?1:cl(v.speed/4,-1,1))*(1-wt*.3)}
-  let nx=cl(v.x+fx*v.speed*dt,2,LAND-2),nz=cl(v.z+fz*v.speed*dt,2,LAND-2);
+  if(v.key=='truck'){const GS=[3.2,5.6,8,10.5,13,15.5];v.gear=v.gear||0;v.shiftT=Math.max(0,(v.shiftT||0)-dt);const rr=Math.abs(v.speed)/GS[v.gear];if(v.shiftT<=0){if(rr>.95&&v.gear<5&&thr>0){v.gear++;v.shiftT=.5;sfx('clunk');sfx('air')}else if(rr<.4&&v.gear>0)v.gear--}v.rpm=650+1500*cl(rr,0,1.05)+(thr&&Math.abs(v.speed)<.5?250:0);if(v.shiftT>0){thr=0;v.shifting=1}else v.shifting=0}
+  const m=vMass(v),m0=MASS[v.key]*1000,sl=(groundAt(v.x+fx*sp.len/2,v.z+fz*sp.len/2)-groundAt(v.x-fx*sp.len/2,v.z-fz*sp.len/2))/sp.len,sn=sl/Math.hypot(1,sl),cs=1/Math.hypot(1,sl);
+  const tr=Math.atan2(groundAt(v.x+sx*hw,v.z+sz*hw)-groundAt(v.x-sx*hw,v.z-sz*hw),sp.wid),N=m*GRAV*cs*Math.cos(tr),Ft=S.mu*N;
+  let w=0,spin=0;v.vs=v.vs||0;
+  if(v.air<=0){
+    const Fe=m0*sp.acc*1.5,dir=Math.sign(v.speed),brake=ctl&&K('Space');let Fd=0,Fb=0;
+    if(thr&&!brake){if(dir&&Math.sign(thr)!=dir&&Math.abs(v.speed)>.3)Fb=Ft*.9;
+      else{const lim=thr>0?max:max*.45;Fd=thr*Math.min(Fe*1.4,Fe*lim*.55/Math.max(.5,Math.abs(v.speed)))*cl((lim*1.04-Math.abs(v.speed))/(lim*.25),0,1);if(Math.abs(Fd)>Ft){spin=1-Ft/Math.abs(Fd);Fd=Math.sign(Fd)*Ft*(1-spin*.3)}}}
+    else Fb=brake||!v.engine||sp.tracked||Math.abs(v.speed)<1.2?Ft*.95:v.shifting?0:Ft*.5;
+    const blade=v.key=='dozer'?LS(v.ld)*1600*GRAV*.6+(v.cutF||0):0,R=S.rr*N+Fb+blade+(v.rockF||0),Fa=.5*1.2*(CDA[v.key]||5)*v.speed*Math.abs(v.speed),Fn=Fd-m*GRAV*sn-Fa;
+    if(blade+(v.rockF||0)>Ft*.85&&v.key=='dozer'&&thr>0)spin=Math.max(spin,cl((blade+(v.rockF||0))/Ft-.85,0,1));
+    if(Math.abs(v.speed)<.06&&Math.abs(Fn)<=R)v.speed=0;
+    else{const s0=v.speed,d=Math.sign(s0)||Math.sign(Fn);v.speed+=(Fn-d*R)/m*dt;if(s0&&Math.sign(v.speed)!=Math.sign(s0)&&Math.abs(Fn)<R)v.speed=0}
+    v.speed=cl(v.speed,-max*.6-4,max+6);
+    const wT=v.steer*sp.turn*(sp.tracked?1:cl(v.speed/4,-1,1))*(1-wt*.3);w=wT;
+    if(v.key!='bike'){const gl=-GRAV*Math.sin(tr),ac=v.speed*wT,fmax=S.mu*(sp.tracked?1.1:1)*GRAV*Math.cos(tr),need=ac-gl;
+      if(Math.abs(need)>fmax){if(Math.abs(ac)>.5)w*=cl(fmax/Math.abs(need)*1.15,.35,1);const n2=v.speed*w-gl;if(Math.abs(n2)>fmax)v.vs+=-Math.sign(n2)*(Math.abs(n2)-fmax)*dt;if(Math.abs(v.vs)>1.5&&Math.random()<dt*8)emit(v.x,v.y+.2,v.z,wet[ci]>.4?MUD:DUST,1,1.2)}
+      else{const spare=fmax-Math.abs(need);v.vs=Math.sign(v.vs)*Math.max(0,Math.abs(v.vs)-spare*1.3*dt)}
+      v.qc=cl(v.speed*w,-fmax*1.05,fmax*1.05)}else v.qc=0;
+    v.yaw+=w*dt}
+  v.spin=!sp.tracked&&thr&&v.air<=0?cl(Math.max(spin*1.6,(wt*(v.grip||1)-.45)*2*Math.abs(thr)),0,1):0;
+  let nx=cl(v.x+fx*v.speed*dt+sx*v.vs*dt,2,LAND-2),nz=cl(v.z+fz*v.speed*dt+sz*v.vs*dt,2,LAND-2);v.rockF=0;
   for(const r of rocks){const dx=r.x-nx,dz=r.z-nz,d=Math.hypot(dx,dz)||.01,mn=r.r+sp.wid*.5;if(d<mn&&!(r.r*1.07-r.sink<=CLIMB[v.key]&&!(v.key=='dozer'&&v.bh<.45&&r.r>.6))){
     if(v.key=='dozer'&&r.r>.55&&(v.bh<-.3||Math.abs(v.speed)>.3)&&v.engine){hitRock(r,dt*(v.bh<-.3?1.6:.5))}
-    if(r.x<0)continue;if(v.key=='dozer'&&v.speed>0&&(dx*fx+dz*fz)/d>.4&&v.bh<.45){r.x=cl(r.x+fx*(mn-d),3,W-3);r.z=cl(r.z+fz*(mn-d),3,W-3);v.work=1;if(netLocal){rockSend.add(r);metaDirty=true}}
-    else{nx-=dx/d*(mn-d);nz-=dz/d*(mn-d);if(Math.abs(v.speed)>3){sfx('clank');if(v.key=='bike')toast('Ouch! Rock.')}v.speed*=-.2}}}
+    if(r.x<0)continue;if(v.key=='dozer'&&v.speed>0&&(dx*fx+dz*fz)/d>.4&&v.bh<.45){const rm=2700*4.19*r.r*r.r*r.r;v.rockF+=rm*GRAV*.6;r.x=cl(r.x+fx*(mn-d),3,W-3);r.z=cl(r.z+fz*(mn-d),3,W-3);v.work=1;if(netLocal){rockSend.add(r);metaDirty=true}}
+    else{nx-=dx/d*(mn-d);nz-=dz/d*(mn-d);const imp=Math.hypot(v.speed,v.vs);if(imp>3){sfx('clank');if(v.key=='bike')toast('Ouch! Rock.')}v.speed*=-.2;v.vs*=-.2}}}
   for(const t of trees){if(t.st||t.gr!=null&&t.gr<.6)continue;const dx=t.x-nx,dz=t.z-nz,d=Math.hypot(dx,dz)||.01,mn=sp.wid*.5+.3;if(d<mn){
-    nx-=dx/d*(mn-d);nz-=dz/d*(mn-d);if(Math.abs(v.speed)>2.5){sfx('thud');if(v.key==cur)shake=Math.min(.3,Math.abs(v.speed)*.03)}if(v.key=='bike'&&Math.abs(v.speed)>6)toast('Bonk! Tree.');v.speed*=-.2}}
+    nx-=dx/d*(mn-d);nz-=dz/d*(mn-d);if(Math.abs(v.speed)>2.5){sfx('thud');if(v.key==cur)shake=Math.min(.3,Math.abs(v.speed)*.03)}if(v.key=='bike'&&Math.abs(v.speed)>6)toast('Bonk! Tree.');v.speed*=-.2;v.vs*=-.2}}
   [nx,nz]=vehColl(v,nx,nz);v.nudge=Math.max(0,(v.nudge||0)-dt);
-  const dist=Math.hypot(nx-v.x,nz-v.z)*Math.sign(v.speed);v.x=nx;v.z=nz;const g=v.key=='bike'?Math.max(groundAt(v.x+Math.sin(v.yaw)*.75,v.z+Math.cos(v.yaw)*.75),groundAt(v.x-Math.sin(v.yaw)*.75,v.z-Math.cos(v.yaw)*.75),groundAt(v.x,v.z))-.0:Math.max(hAt(v.x,v.z),(groundAt(v.x+Math.sin(v.yaw)*sp.len/2,v.z+Math.cos(v.yaw)*sp.len/2)+groundAt(v.x-Math.sin(v.yaw)*sp.len/2,v.z-Math.cos(v.yaw)*sp.len/2))/2);
+  const dist=Math.hypot(nx-v.x,nz-v.z)*Math.sign(v.speed);v.x=nx;v.z=nz;const g=v.key=='bike'?Math.max(groundAt(v.x+fx*.75,v.z+fz*.75),groundAt(v.x-fx*.75,v.z-fz*.75),groundAt(v.x,v.z)):Math.max(hAt(v.x,v.z),(groundAt(v.x+fx*sp.len/2,v.z+fz*sp.len/2)+groundAt(v.x-fx*sp.len/2,v.z-fz*sp.len/2))/2);
+  const vy0=v.vy||0;
+  if(v.air>0){v.vy-=GRAV*dt;v.y+=v.vy*dt;v.air+=dt;if(v.key=='bike')v.pitch+=(Math.atan2(v.vy,Math.max(5,v.speed))*.7-v.pitch)*Math.min(1,dt*3);else{v.pitch+=(v.pr||0)*dt;v.pr=(v.pr||0)*(1-dt*.5)-dt*.25}
+    if(v.y<=g){const imp=-v.vy;if(v.key=='bike'&&v.air>.45){toast(`Air ${v.air.toFixed(2)} s`);best=Math.max(best,v.air);v.bump=Math.min(3,imp*.25)}vLand(v,imp,ci);v.y=g;v.vy=0;v.air=0}}
+  else{const want=(g-v.y)/dt,minV=vy0-GRAV*dt;if(want<minV-.6&&v.y-g>.06){v.air=dt;v.vy=minV;v.y+=v.vy*dt}else{v.vy=cl(want,-30,18);v.y=g}}
   if(v.key=='bike'){
-    if(v.air>0){v.vy-=14*dt;v.y+=v.vy*dt;v.air+=dt;v.pitch+=(Math.atan2(v.vy,Math.max(5,v.speed))*.7-v.pitch)*Math.min(1,dt*3);
-      if(v.y<=g){if(v.air>.45){toast(`Air ${v.air.toFixed(2)} s`);best=Math.max(best,v.air);shake=Math.min(.5,v.air*.25);v.bump=Math.min(3,-v.vy*.25);sfx('thud');emit(v.x,g+.2,v.z,wet[ci]>.4?MUD:DUST,6,1.4)}v.y=g;v.vy=0;v.air=0}}
-    else{const yp=v.y+v.vy*dt;if(yp>g+(v.vy>2?.12:.7)){v.air=dt;v.y=yp}else{v.vy=cl((g-v.y)/dt,-6,18);v.y=g}}
     v.w1.rotation.x+=dist/.37;v.w2.rotation.x=v.w1.rotation.x;v.lean.rotation.z+=(-v.steer*cl(v.speed/9,0,1)*.5-v.lean.rotation.z)*Math.min(1,dt*6);
-    if(v.air<=0&&Math.abs(v.speed)>6&&Math.random()<dt*14){const w=wet[ci]>.4;emit(v.x-fx*.8,g+.2,v.z-fz*.8,onG?DUST:w?MUD:DUST,1,w?.6:1.2,w?1.5:.6,.3)}
-  }else{v.y+=(g-v.y)*Math.min(1,dt*12);if(v.tr)updTracks(v.tr,dist);
-    if(v.wh){for(const w of v.wh)w.sp.rotation.x+=dist/w.r;v.wh[0].g.rotation.y=v.wh[1].g.rotation.y=v.steer*.45}
-    if(v.engine&&Math.random()<dt*(Math.abs(v.thr)>0?5:.8)){const sx=Math.cos(v.yaw),sz=-Math.sin(v.yaw),o=v.key=='dozer'?[.35,2.8,.9]:v.key=='exc'?null:[-1.05,3.2,.35];if(o)emit(v.x+sx*o[0]+fx*o[2],v.y+o[1],v.z+sz*o[0]+fz*o[2],SMOKE,1,.5,1.4,.1)}}
-  if(v.air<=0){const tp=Math.atan2(groundAt(v.x+fx*sp.len/2,v.z+fz*sp.len/2)-groundAt(v.x-fx*sp.len/2,v.z-fz*sp.len/2),sp.len);v.pitch+=(tp-v.pitch)*Math.min(1,dt*10)}
-  const sx=Math.cos(v.yaw),sz=-Math.sin(v.yaw),hw=sp.wid/2,tr=Math.atan2(groundAt(v.x+sx*hw,v.z+sz*hw)-groundAt(v.x-sx*hw,v.z-sz*hw),sp.wid);v.roll+=(tr-v.roll)*Math.min(1,dt*10);
+    if(v.air<=0&&Math.abs(v.speed)>6&&Math.random()<dt*14){const w2=wet[ci]>.4;emit(v.x-fx*.8,g+.2,v.z-fz*.8,onG?DUST:w2?MUD:DUST,1,w2?.6:1.2,w2?1.5:.6,.3)}
+  }else{if(v.tr)updTracks(v.tr,dist);
+    if(v.wh){for(const w2 of v.wh)w2.sp.rotation.x+=dist/w2.r;v.wh[0].g.rotation.y=v.wh[1].g.rotation.y=v.steer*.45}
+    if(v.engine&&Math.random()<dt*(Math.abs(v.thr)>0?5:.8)){const o=v.key=='dozer'?[.35,2.8,.9]:v.key=='exc'?null:[-1.05,3.2,.35];if(o)emit(v.x+sx*o[0]+fx*o[2],v.y+o[1],v.z+sz*o[0]+fz*o[2],SMOKE,1,.5,1.4,.1)}}
   const ac=(v.speed-sp0)/Math.max(dt,1e-3),lat=v.speed*(v.yaw-yw0)/Math.max(dt,1e-3);v.ax=(v.ax||0)+(ac-(v.ax||0))*Math.min(1,dt*6);v.lt=(v.lt||0)+(lat-(v.lt||0))*Math.min(1,dt*6);
-  const dp=cl(v.ax*(sp.tracked?.006:v.key=='bike'?0:.016),-.07,.07),dr=v.key=='bike'?0:cl(v.lt*(sp.tracked?.004:.012),-.08,.08);
-  v.g.position.set(v.x,v.y,v.z);v.g.rotation.order='YXZ';v.g.rotation.set(-(v.pitch+dp),v.yaw,v.roll+dr);ruts(v,dt);leaveMarks(v,v.key,v.x,v.z,v.yaw,v.air>0);
+  // springs: heave from base motion, pitch and roll chase terrain plus squat/dive/lean and tool moments
+  v.hz=v.hz||0;v.hv=v.hv||0;v.pr=v.pr||0;v.rr=v.rr||0;
+  if(v.air<=0){v.hv+=-cl((v.vy-vy0)/Math.max(dt,1e-3),-60,60)*.5*dt;spr(v,'hz','hv',P.k,P.z,0,dt);v.hz=cl(v.hz,-.25,.25);
+    const tp=Math.atan2(groundAt(v.x+fx*sp.len/2,v.z+fz*sp.len/2)-groundAt(v.x-fx*sp.len/2,v.z-fz*sp.len/2),sp.len),sh=vShift(v),L=LS(v.ld);
+    let pT=tp+cl(v.ax*P.kp,-.09,.09)-sh[1]*.04-(typeof LP!='undefined'&&LP[v.key]?L*.012:0),rT=tr+cl(v.lt*P.kr,-.1,.1)-sh[0]*.04;
+    if(v.key=='bike'){v.pitch+=(tp-v.pitch)*Math.min(1,dt*10);v.roll+=(tr*.3-v.roll)*Math.min(1,dt*10)}
+    else{const tl=V.trailer&&V.trailer.owned&&V.trailer.hitched==v.key?LS(V.trailer.ld):0,lod=LS(v.ld)+tl;if(P.ht&&lod>.25){const q=-GRAV*Math.sin(tr)-(v.qc||0),cg=vCG(v),idx=q/(GRAV*Math.cos(tr))+sh[0]/cg,lim=P.ht/cg*1.2,r2=Math.abs(idx)/lim;
+        if(r2>.82)rT+=-Math.sign(idx)*cl((r2-.82)/.18,0,1)*.14;if(r2>.9&&Math.random()<dt*3)sfx('clank');
+        if(r2>=1&&v.owned){rollOver(v,-Math.sign(idx));return}}
+      spr(v,'pitch','pr',P.k*.8,P.z,pT,dt);spr(v,'roll','rr',P.k*.8,P.z,rT,dt)}}
+  else v.hz*=1-Math.min(1,dt*4);
+  v.g.position.set(v.x,v.y+(v.key=='bike'?0:v.hz),v.z);v.g.rotation.order='YXZ';v.g.rotation.set(-v.pitch,v.yaw,v.roll);ruts(v,dt);leaveMarks(v,v.key,v.x,v.z,v.yaw,v.air>0);
 }
 function bladeCells(v,dist){const fx=Math.sin(v.yaw),fz=Math.cos(v.yaw),sx=Math.cos(v.yaw),sz=-Math.sin(v.yaw),c=new Set();for(let k=-1.75;k<=1.76;k+=.25)c.add(cellAt(v.x+fx*dist+sx*k,v.z+fz*dist+sz*k));return c}
 let dustT=0;
 function dozerWork(v,dt,ctl){
-  if(ctl){const r=(K('KeyJ')?1:0)-(K('KeyN')?1:0);v.bh+=r*.55*dt-tool.L[1]*.004;if(r||tool.L[1])v.work=Math.max(v.work,.5)}
+  if(ctl){const r=(K('KeyJ')?1:0)-(K('KeyN')?1:0),lf=1/(1+LS(v.ld)*(r>0?.15:0));v.bh+=(r*.55*dt-tool.L[1]*.004)*lf;if(r||tool.L[1])v.work=Math.max(v.work,.5)}
   v.bh=cl(v.bh,-.7,.85);v.bl.position.y+=(v.bh-v.bl.position.y)*Math.min(1,dt*8);v.work*=Math.max(0,1-dt*3);
   const L=LS(v.ld);v.pl.visible=L>.05;if(v.pl.visible){const s=Math.min(1.35,.35+Math.sqrt(L)*.5);v.pl.scale.set(s*1.4,s,s*.85);v.pl.position.y=s/2;v.pl.material.color.copy(ldCol(v.ld))}
   if(v.bh>.45&&L>.02)dropLoad(v,bladeCells(v,2.4));
+  if(v.bh>.4||v.speed<.15)v.cutF=(v.cutF||0)*Math.max(0,1-dt*6);
   if(v.bh>.4)return;
   if(v.speed<-.15){if(LS(v.ld)>.02){dropLoad(v,bladeCells(v,2.25));toast('Load dropped — back-dragging')}
     const bottom=v.y+v.bl.position.y+Math.tan(v.pitch)*1.1,rate=-v.speed*dt*1.1,cs=[...bladeCells(v,2.1)],dg={t:0,c:0,g:0};let m=0;
@@ -1064,6 +1138,7 @@ function dozerWork(v,dt,ctl){
   for(const i of bladeCells(v,2.2)){const h=H(i);
     if(h>bottom){cutV+=cut(i,Math.min(h-bottom,rate),v.ld,v.bh<-.5)}
     else if(LS(v.ld)>.005){const f=Math.min(bottom-h,rate*.8),r=take(v.ld,f*A);put(i,r[0],r[1],r[2])}}
+  v.cutF=(v.cutF||0)+(Math.min(70000,cutV/Math.max(dt,1e-3)*45000)-(v.cutF||0))*Math.min(1,dt*6);
   if(cutV>0){v.work=Math.min(1.2,v.work+cutV*3);dustT-=dt;const c=cellAt(v.x,v.z);if(dustT<0&&wet[c]<.4){dustT=.12;emit(v.x+Math.sin(v.yaw)*2.6,v.y+.6,v.z+Math.cos(v.yaw)*2.6,DUST,1,1.6,.6,2.5)}}
   const L2=LS(v.ld),cap=5;if(L2>cap){const fx=Math.sin(v.yaw),fz=Math.cos(v.yaw),sx=Math.cos(v.yaw),sz=-Math.sin(v.yaw),cs=[...bladeCells(v,3)];
     for(const s of[-1,1])for(const d of[1.6,2.2])cs.push(cellAt(v.x+fx*d+sx*s*2.05,v.z+fz*d+sz*s*2.05));const r=take(v.ld,L2-cap);for(const i of cs)put(i,r[0]/cs.length,r[1]/cs.length,r[2]/cs.length)}
@@ -1072,10 +1147,12 @@ function dropLoad(v,cells){if(LS(v.ld)<.02)return;const c=[...cells],r=take(v.ld
 const BCAP=1.6;let digSnd=0;
 function overBed(x,z){return !!bedTarget(x,z)}
 function excWork(v,dt,ctl){const ps=v.swing,pr=v.reach;
-  if(ctl){if(SH()){if(K('KeyJ'))v.swing+=dt;if(K('KeyN'))v.swing-=dt;if(K('KeyK'))v.reach+=2.4*dt;if(K('Comma'))v.reach-=2.4*dt}
-    else{if(K('KeyJ'))v.by+=2.2*dt;if(K('KeyN'))v.by-=2.2*dt;if(K('KeyK'))v.curl+=1.6*dt;if(K('Comma'))v.curl-=1.6*dt}
-    v.swing-=tool.L[0]*.004;v.reach+=tool.L[1]*.012;v.by-=tool.R[1]*.012;v.curl-=tool.R[0]*.006;
+  const bL=LS(v.ld),hf=1/(1+bL*.3);let swT=0;
+  if(ctl){if(K('TSwL'))swT+=1;if(K('TSwR'))swT-=1;if(K('TRchO'))v.reach+=2.4*dt*hf;if(K('TRchI'))v.reach-=2.4*dt;if(SH()){if(K('KeyJ'))swT+=1;if(K('KeyN'))swT-=1;if(K('KeyK'))v.reach+=2.4*dt*hf;if(K('Comma'))v.reach-=2.4*dt}
+    else{if(K('KeyJ'))v.by+=2.2*dt*hf;if(K('KeyN'))v.by-=2.2*dt*(1+bL*.1);if(K('KeyK'))v.curl+=1.6*dt;if(K('Comma'))v.curl-=1.6*dt}
+    swT-=tool.L[0]*.25;v.reach+=tool.L[1]*.012*hf;v.by-=tool.R[1]*.012*(tool.R[1]<0?hf:1);v.curl-=tool.R[0]*.006;
     if(K('KeyJ')||K('KeyN')||K('KeyK')||K('Comma')||tool.L[0]||tool.L[1]||tool.R[0]||tool.R[1])v.work=Math.max(v.work,.7)}
+  v.swr=v.swr||0;v.swr+=(swT*hf-v.swr)*Math.min(1,dt*2.6/(1+bL*.5+(v.reach-3)*.08));v.swing+=v.swr*dt;
   v.work*=Math.max(0,1-dt*3);v.reach=cl(v.reach,3,8);v.curl=cl(v.curl,-1.9,1);
   const a=v.yaw+v.swing;v.tx=v.x+Math.sin(a)*v.reach;v.tz=v.z+Math.cos(a)*v.reach;const s=hAt(v.tx,v.tz);
   v.by=cl(v.by,Math.max(s-3,v.y-6.2),v.y+7.2);const drag=Math.abs(v.swing-ps)+Math.abs(v.reach-pr)>1e-4;
@@ -1108,8 +1185,8 @@ function truckWork(v,dt){const L=LS(v.ld);
 
 // ---------- on foot
 const HB={dozer:[1.25,2.5],exc:[1.45,2],truck:[1.3,3.3],bike:[.4,1.1],tractor:[1.25,2.4],wloader:[1.4,3.1],pickup:[1.05,2.7],trailer:[1.3,2.6],roller:[1.2,2.3]};
-function walk(dt){const f=(K('KeyW')||K('ArrowUp')?1:0)-(K('KeyS')||K('ArrowDown')?1:0),s=(K('KeyD')||K('ArrowRight')?1:0)-(K('KeyA')||K('ArrowLeft')?1:0);
-  const sp=(SH()?5.5:2.2)*(water[cellAt(P.x,P.z)]>.25?.5:1)*(P.gr?1:.8),fx=Math.sin(P.yaw),fz=Math.cos(P.yaw),rx=-Math.cos(P.yaw),rz=Math.sin(P.yaw);
+function walk(dt){let f=(K('KeyW')||K('ArrowUp')?1:0)-(K('KeyS')||K('ArrowDown')?1:0),s=(K('KeyD')||K('ArrowRight')?1:0)-(K('KeyA')||K('ArrowLeft')?1:0),mag=1;if(TIN.on){f=-TIN.y;s=TIN.x;mag=Math.min(1,Math.hypot(f,s));if(mag<.15){f=s=0}}
+  const sp=(SH()||(TIN.on&&mag>.92)?5.5:2.2)*Math.max(.35,mag)*(water[cellAt(P.x,P.z)]>.25?.5:1)*(P.gr?1:.8),fx=Math.sin(P.yaw),fz=Math.cos(P.yaw),rx=-Math.cos(P.yaw),rz=Math.sin(P.yaw);
   let mx=fx*f+rx*s,mz=fz*f+rz*s;const l=Math.hypot(mx,mz);P.moving=!!l;if(l){mx/=l;mz/=l}
   let nx=cl(P.x+mx*sp*dt,1,LAND-1),nz=cl(P.z+mz*sp*dt,1,LAND-1);
   const push=(ox,oz,r)=>{const dx=nx-ox,dz=nz-oz,d=Math.hypot(dx,dz)||.01;if(d<r){nx=ox+dx/d*r;nz=oz+dz/d*r}};
@@ -1502,7 +1579,7 @@ pickup:['Pickup',[['W A S D','Drive'],['Q','Attach / detach trailer'],['I','Tip 
   bike:['Dirt bike',[['W S','Throttle / brake'],['A D','Steer'],['Enter','Engine on / off'],['C','Helmet / chase camera'],['E','Get off'],['Tab','Next vehicle']]]};
 
 // ---------- rebindable keys
-const ACTIONS=[['KeyW','Forward / drive'],['KeyS','Back / reverse'],['KeyA','Left'],['KeyD','Right'],['ShiftLeft','Run / modifier'],['Space','Jump / brake'],['KeyE','Enter / exit machine'],['Enter','Engine on / off'],['KeyF','Lights'],['KeyC','Cab camera'],['F5','Camera views'],['KeyM','Map'],['KeyP','Shop'],['KeyT','Chat'],['Tab','Next machine'],['KeyQ','Hitch trailer'],['KeyI','Tip bed / trailer'],['KeyJ','Arm / boom / blade up'],['KeyN','Arm / boom / blade down'],['KeyK','Bucket curl in'],['Comma','Bucket dump'],['KeyG','Chainsaw'],['KeyB','Plant sapling'],['KeyH','Build house'],['F1','Hide help']];
+const ACTIONS=[['KeyW','Forward / drive'],['KeyS','Back / reverse'],['KeyA','Left'],['KeyD','Right'],['ShiftLeft','Run / modifier'],['Space','Jump / brake'],['KeyE','Enter / exit machine'],['Enter','Engine on / off'],['KeyF','Lights'],['KeyC','Cab camera'],['F5','Camera views'],['KeyM','Map'],['KeyP','Shop'],['KeyT','Chat'],['Tab','Next machine'],['KeyQ','Hitch trailer'],['KeyI','Tip bed / trailer'],['KeyR','Tow a rolled machine ($50)'],['KeyJ','Arm / boom / blade up'],['KeyN','Arm / boom / blade down'],['KeyK','Bucket curl in'],['Comma','Bucket dump'],['KeyG','Chainsaw'],['KeyB','Plant sapling'],['KeyH','Build house'],['F1','Hide help']];
 let BIND={};try{BIND=JSON.parse(localStorage.getItem('dv-keys'))||{}}catch(e){}
 const bound=d=>BIND[d]||d;let REVB={};function rebuildRev(){REVB={};for(const[d]of ACTIONS){const u=bound(d);if(u!==d)REVB[u]=d}}rebuildRev();
 function mapCode(c){if(REVB[c])return REVB[c];if(BIND[c]&&BIND[c]!==c)return null;return c}
@@ -1543,6 +1620,7 @@ function press(c){
   if(c=='Escape'){if(menuOpen())closeMenu();else if(started&&!locked)openMenu();return}
   if(!started||menuOpen())return;
   if(c=='KeyT'){openChat();return}
+  if(c=='KeyR'){const ov=cur&&V[cur].over?V[cur]:VK.map(k=>V[k]).find(o=>o.owned&&o.over&&Math.hypot(o.x-P.x,o.z-P.z)<9);if(ov){towV(ov);return}}
   if(c=='KeyG'){toggleSaw();return}
   if(c=='KeyB'&&!cur){plantSapling();return}
   if(c=='KeyH'&&!cur){startPlace();return}
@@ -1571,8 +1649,47 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('pointermove',e=>{let dx,dy;if(locked){dx=e.movementX||0;dy=e.movementY||0}else{if(lastX==null){lastX=e.clientX;lastY=e.clientY;return}dx=e.clientX-lastX;dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY}
   if(!started||menuOpen())return;const b=e.buttons;
   if(e.pointerType=='mouse'&&cur){if(b&1&&(cur=='dozer'||cur=='exc'||LP[cur])){tool.L[0]+=dx;tool.L[1]+=dy;return}if(b&2&&(cur=='exc'||LP[cur])){tool.R[0]+=dx;tool.R[1]+=dy;return}}
-  if(!locked&&!(b&&e.target===cv))return;look(dx,dy)});
+  if(e.pointerType!='mouse'&&e.pointerType!='pen'&&document.body.classList.contains('touch'))return;if(!locked&&!(b&&e.target===cv))return;look(dx,dy)});
 cv.addEventListener('wheel',e=>{e.preventDefault();camDist=cl(camDist*(e.deltaY>0?1.1:.9),5,45)},{passive:false});
+
+// ---------- mobile / touch controls
+{const TOUCH=isTouch||(navigator.maxTouchPoints>0&&!matchMedia('(hover:hover)').matches);if(TOUCH)document.body.classList.add('touch');
+ const tc=document.createElement('div');tc.id='tc';tc.innerHTML='<div id="tcJoyHint">Drag here<br>to move</div><div id="tcJoy"><i></i></div><div id="tcTop"></div><div id="tcBtns"></div>';document.body.appendChild(tc);
+ const rot=document.createElement('div');rot.id='tcRot';rot.innerHTML='<div><b>Turn your phone sideways</b>Dig Valley plays best in landscape.<br><br><small>Tap to keep playing like this</small></div>';document.body.appendChild(rot);let rotOk=false;rot.addEventListener('pointerdown',()=>{rotOk=true;rot.style.display='none'});
+ const joy=$('#tcJoy'),knob=joy.querySelector('i'),hint=$('#tcJoyHint');let jId=null,jx=0,jy=0,lookId=null,lx=0,ly=0;const JR=60,MV=['KeyW','KeyS','KeyA','KeyD'];
+ const setMove=(x,y)=>{TIN.x=x;TIN.y=y;TIN.on=true;keys.KeyW=y<-.5;keys.KeyS=y>.5;keys.KeyA=x<-.5;keys.KeyD=x>.5};
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'||!started||menuOpen())return;e.preventDefault();
+   if(jId==null&&e.clientX<innerWidth*.45&&e.clientY>innerHeight*.2){jId=e.pointerId;jx=e.clientX;jy=e.clientY;joy.style.left=jx+'px';joy.style.top=jy+'px';joy.style.display='block';hint.style.display='none';knob.style.transform='';try{cv.setPointerCapture(e.pointerId)}catch(_){}}
+   else if(lookId==null){lookId=e.pointerId;lx=e.clientX;ly=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}}},{passive:false});
+ cv.addEventListener('pointermove',e=>{if(e.pointerType=='mouse')return;
+   if(e.pointerId===jId){let dx=e.clientX-jx,dy=e.clientY-jy;const d=Math.hypot(dx,dy);if(d>JR){dx*=JR/d;dy*=JR/d}knob.style.transform=`translate(${dx}px,${dy}px)`;setMove(dx/JR,dy/JR)}
+   else if(e.pointerId===lookId){const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;if(started&&!menuOpen())look(dx*1.4,dy*1.4)}});
+ const endP=e=>{if(e.pointerId===jId){jId=null;joy.style.display='none';hint.style.display='';for(const k of MV)keys[k]=false;TIN.on=false;TIN.x=TIN.y=0}if(e.pointerId===lookId)lookId=null};
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>cv.addEventListener(t,endP));
+ const B=(l,k,o={})=>({l,k,...o});
+ const SETS={
+  foot:()=>[B('Use<br>E','KeyE',{c:'or'}),B('Jump','Space'),B('Run','ShiftLeft',{latch:1}),B('Saw','KeyG')],
+  common:()=>[B('Exit','KeyE',{c:'or'}),B('Engine','Enter'),B('Brake','Space'),B('Lights','KeyF')],
+  dozer:()=>[B('Blade<br>up','KeyJ'),B('Blade<br>down','KeyN')],
+  exc:()=>[B('Boom<br>up','KeyJ'),B('Boom<br>down','KeyN'),B('Curl<br>in','KeyK'),B('Dump','Comma'),B('Swing<br>▶','TSwR'),B('Swing<br>◀','TSwL'),B('Reach<br>out','TRchO'),B('Reach<br>in','TRchI')],
+  truck:()=>[B('Tip<br>bed','KeyI'),B('Hitch','KeyQ')],
+  loader:()=>[B('Arm<br>up','KeyJ'),B('Arm<br>down','KeyN'),B('Curl<br>in','KeyK'),B('Dump','Comma')],
+  tractor:()=>[B('Hitch','KeyQ')],pickup:()=>[B('Hitch','KeyQ')]};
+ const box=$('#tcBtns'),top=$('#tcTop');let sig='';
+ function bind(b,d){const k=d.k;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId)}catch(_){}
+     if(k=='TCut'){mouseL=true;b.classList.add('on');return}if(k=='TPlace'){try{confirmPlace()}catch(_){}return}if(k=='TCancel'){try{cancelPlace();toast('Placing cancelled')}catch(_){}return}
+     if(d.latch){keys[k]=!keys[k];b.classList.toggle('on',keys[k]);return}if(!keys[k])press(k);keys[k]=true;b.classList.add('on')});
+   const up=()=>{if(d.latch)return;if(k=='TCut')mouseL=false;keys[k]=false;b.classList.remove('on')};['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,up))}
+ function mk(par,list){par.replaceChildren();for(const d of list){const b=document.createElement('button');b.innerHTML=d.l;if(d.c)b.className=d.c;if(d.latch&&keys[d.k])b.classList.add('on');bind(b,d);par.appendChild(b)}}
+ function tcStep(){if(!TOUCH)return;const portrait=started&&innerHeight>innerWidth*1.05;rot.style.display=portrait&&!rotOk?'grid':'none';if(!started)return;
+   const v=cur&&V[cur],mp=mode=='host'||mode=='join';
+   const s=[cur||'f',v&&v.over?1:0,mp?1:0,menuOpen()?1:0,SAW.on?1:0,placing?1:0].join();if(s===sig)return;sig=s;
+   let list;if(!v&&placing)list=[B('Place','TPlace',{c:'or'}),B('Cancel','TCancel')];else if(!v&&SAW.on)list=[B('Cut','TCut',{c:'or'}),B('Put saw<br>away','KeyG'),B('Jump','Space'),B('Run','ShiftLeft',{latch:1})];else if(!v)list=SETS.foot();else if(v.over)list=[B(`Tow<br>$${TOWFEE}`,'KeyR',{c:'or'}),B('Exit','KeyE')];else{const ex=cur=='exc'?SETS.exc():cur=='dozer'?SETS.dozer():cur=='truck'?SETS.truck():LP[cur]?[...SETS.loader(),...(cur=='tractor'?SETS.tractor():[])]:cur=='pickup'?SETS.pickup():[];list=[...SETS.common(),...ex]}
+   for(const k of ['KeyJ','KeyN','KeyK','Comma','TSwL','TSwR','TRchO','TRchI','Space','KeyI'])keys[k]=false;
+   mk(box,list);mk(top,[B('Map','KeyM'),B('View','F5'),...(cur?[]:[B('Next<br>machine','Tab')]),...(mp?[B('Chat','KeyT')]:[])])}
+ window.tcStep=tcStep;
+ if(TOUCH){const card=document.querySelector('#start .card');if(card&&document.fullscreenEnabled!==false){const fb=document.createElement('button');fb.id='bFull';fb.className='ghost';fb.textContent='⛶ Fullscreen';fb.style.cssText='float:right;margin:-4px 0 6px 8px';fb.onclick=async()=>{try{await (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement);await screen.orientation.lock('landscape')}catch(e){}};card.prepend(fb)}}
+}
 
 // ---------- minimap
 const mapC=document.createElement('canvas');mapC.width=mapC.height=N;const mx2=mapC.getContext('2d'),mimg=mx2.createImageData(N,N),mc=$('#mc').getContext('2d');
@@ -1892,7 +2009,7 @@ $('#bEnded').onclick=()=>{skipSave=true;location.reload()};$('#ctlStart').innerH
 let last=performance.now(),jt=0,ct=0,st=0,svt=0,orbit=0,fr=0,tt=0,mt2=0;const tv=new T.Vector3(),SEAT={tractor:[0,2.5,-.7],wloader:[0,2.65,-.4],pickup:[.4,1.62,.15],dozer:[0,2.35,-.45],exc:[-.6,1.9,.5],truck:[.5,2.45,1.05],bike:[0,1.92,.08],roller:[0,2.5,-.5]};
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;fr++;
   const run=started&&!paused;
-  if(run){if(!cur)walk(dt);netLocal=true;for(const k of VK){const v=V[k];if(!v.owned||v.spec.nodrive)continue;if(k==cur||Math.abs(v.speed)>.01||v.air>0||v.nudge>0)drive(v,dt,k==cur)}trailerStep(dt);
+  if(run){if(!cur)walk(dt);netLocal=true;for(const k of VK){const v=V[k];if(!v.owned||v.spec.nodrive)continue;if(k==cur||Math.abs(v.speed)>.01||Math.abs(v.vs||0)>.01||v.air>0||v.nudge>0||v.over||(mode!='join'&&(fr+VK.indexOf(k))%30==0))drive(v,dt,k==cur)}trailerStep(dt);
     dozerWork(V.dozer,dt,cur=='dozer');excWork(V.exc,dt,cur=='exc');truckWork(V.truck,dt);if(V.trailer.owned)truckWork(V.trailer,dt);if(V.roller.owned)rollerWork(V.roller,dt,cur=='roller');for(const k of['tractor','wloader'])if(V[k].owned)loaderWork(V[k],dt,cur==k);netLocal=false}
   if(worldReady)netTick(dt);updRemotes(dt);
   tool.L[0]=tool.L[1]=tool.R[0]=tool.R[1]=0;engine();
@@ -1919,22 +2036,27 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;fr++;
     rgeo.attributes.position.needsUpdate=true;rpts.position.copy(cam.position)}
   const proj=(e,x,z,yo,show)=>{tv.set(x,hAt(x,z)+yo,z).project(cam);const vis=show&&tv.z<1&&Math.abs(tv.x)<1.1&&Math.abs(tv.y)<1.1;e.style.display=vis?'block':'none';if(vis){e.style.left=(tv.x+1)/2*innerWidth+'px';e.style.top=(1-tv.y)/2*innerHeight+'px'}};
   JOBS.forEach((j,n)=>{if(!j.at||jobLocked(j)){tagEls[n].style.display='none';return}proj(tagEls[n],j.at[0],j.at[1],3,started);tagEls[n].classList.toggle('ok',!!done[j.id])});proj(qTag,QUARRY.x,QUARRY.z,2.5,started);if(fr%10==0){drawJobsHud();drawReq()}if(run){sawStep(dt);growStep(dt);npcStep(dt)}else sawQuiet();TU.t.value+=dt;TU.w.value+=((WINDS[WX.s]||.4)-TU.w.value)*Math.min(1,dt*.15);placeStep(dt);if(fr%15==0){HSM.glass.emissiveIntensity=NT*1.4}if(bigMapOpen()&&fr%15==0)drawBigMap();for(const o of OFF){const t=offTags.get(o.id);if(t){const tx=`${OTN[o.tp]} · ${Math.round((o.p||0)*100)}% · $${o.pay}`;if(t.textContent!==tx)t.textContent=tx;proj(t,(o.x0+o.x1)/2,(o.z0+o.z1)/2,3,started)}}proj(shopTag,SB.x,SB.z,7.5,started&&!inShop(P.x,P.z));if(fr%60==1)shopFloor();if(!cur&&fr%2==0){const c=shopB.clerk;c.g.rotation.y=Math.atan2(P.x-(SB.x+1.4),P.z-(SB.z-SB.hd+.75))*(inShop(P.x,P.z)?1:0)}
-  hud();mt2+=dt;if(mt2>3){mt2=0;drawMapImg()}if(showMini&&!isTouch&&fr%2==0)drawMini();
+  hud();if(window.tcStep)tcStep();autoQ();mt2+=dt;if(mt2>3){mt2=0;drawMapImg()}if(showMini&&!isTouch&&fr%2==0)drawMini();
   if(toastT>0){toastT-=dt;if(toastT<=0)$('#toast').style.opacity=0}
   extrasStep(dt,run);
   let shk=null;if(CAMSH>.001&&started&&GS.shake){shk=cam.position.clone();const a=CAMSH;cam.position.x+=(Math.random()-.5)*a;cam.position.y+=(Math.random()-.5)*a;cam.position.z+=(Math.random()-.5)*a;CAMSH*=Math.pow(.02,dt)}
   ren.render(scene,cam);if(shk)cam.position.copy(shk);requestAnimationFrame(frame)}
 // ================= v19: settings, controller, music, title flyover, tutorial, career + achievements
-const GS=Object.assign({q:'high',fov:58,sens:1,inv:false,fps:false,shake:true,music:.5},(()=>{try{return JSON.parse(localStorage.getItem('dv-gs'))||{}}catch(e){return{}}})());let DRAWF=1;
-const QP={low:{pr:.75,sh:0,ms:1024,d:.7,soft:0,n:'Low'},medium:{pr:1,sh:1,ms:1024,d:.85,soft:0,n:'Medium'},high:{pr:1.5,sh:1,ms:2048,d:1,soft:1,n:'High'},ultra:{pr:2,sh:1,ms:4096,d:1.3,soft:1,n:'Ultra'}};
+const GS=Object.assign({q:'high',fov:58,sens:1,inv:false,fps:false,shake:true,music:.5},(()=>{let g={};try{g=JSON.parse(localStorage.getItem('dv-gs'))||{}}catch(e){}if(matchMedia('(pointer:coarse)').matches&&(g.q==null||(g.q=='low'&&!g.mv))){g.q='auto';g.mv=1}return g})());let DRAWF=1;const AUTOQ={pr:0,sh:1,t:0,n:0,acc:0,last:0};
+const QP={auto:{pr:'auto',sh:1,ms:1024,d:.9,soft:0,n:'Auto (adjusts to your device)'},low:{pr:.75,sh:0,ms:1024,d:.7,soft:0,n:'Low'},medium:{pr:1,sh:1,ms:1024,d:.85,soft:0,n:'Medium'},high:{pr:1.5,sh:1,ms:2048,d:1,soft:1,n:'High'},ultra:{pr:2,sh:1,ms:4096,d:1.3,soft:1,n:'Ultra'}};
 function saveGS(){try{localStorage.setItem('dv-gs',JSON.stringify(GS))}catch(e){}}
-function applyGS(recompile){const q=QP[GS.q]||QP.high;ren.setPixelRatio(Math.min(q.pr,devicePixelRatio||1));const was=ren.shadowMap.enabled,wt=ren.shadowMap.type;ren.shadowMap.enabled=!!q.sh;ren.shadowMap.type=q.soft?T.PCFSoftShadowMap:T.PCFShadowMap;
+function autoQ(){if(GS.q!='auto')return;const now=performance.now();if(AUTOQ.last){const ft=now-AUTOQ.last;if(ft<1000){AUTOQ.acc+=ft;AUTOQ.n++}}AUTOQ.last=now;if(AUTOQ.acc<2000)return;
+  const fps=1000*AUTOQ.n/AUTOQ.acc,dpr=devicePixelRatio||1,top=Math.min(dpr,2);AUTOQ.acc=0;AUTOQ.n=0;let ch=false;
+  if(fps<38){if(AUTOQ.pr>.85){AUTOQ.pr=Math.max(.8,AUTOQ.pr-.15);ch=true}else if(AUTOQ.sh){AUTOQ.sh=0;applyGS(true);return}}
+  else if(fps>55){if(!AUTOQ.sh&&AUTOQ.pr>=1.1){AUTOQ.sh=1;applyGS(true);return}if(AUTOQ.pr<top-.01){AUTOQ.pr=Math.min(top,AUTOQ.pr+.1);ch=true}}
+  if(ch){ren.setPixelRatio(Math.min(AUTOQ.pr,dpr));resize()}}
+function applyGS(recompile){const q=QP[GS.q]||QP.high,dpr=devicePixelRatio||1;if(q.pr=='auto'){if(!AUTOQ.pr)AUTOQ.pr=Math.min(dpr,1.5);ren.setPixelRatio(Math.min(AUTOQ.pr,dpr))}else ren.setPixelRatio(Math.min(q.pr,dpr));const was=ren.shadowMap.enabled,wt=ren.shadowMap.type;ren.shadowMap.enabled=!!q.sh&&(q.pr!='auto'||AUTOQ.sh);ren.shadowMap.type=q.soft?T.PCFSoftShadowMap:T.PCFShadowMap;
   if(sun.shadow.mapSize.x!==q.ms){sun.shadow.mapSize.set(q.ms,q.ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
   if(recompile&&(was!==ren.shadowMap.enabled||wt!==ren.shadowMap.type))scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true)});
   DRAWF=q.d;cam.fov=cl(+GS.fov||58,45,95);cam.updateProjectionMatrix();const f=$('#fpsC');if(f)f.hidden=!GS.fps}
 // ---- settings UI (Graphics / Controls / Audio)
 function buildSettings(){const tg=$('#tG');if(!tg||$('#gsBox'))return;const d=document.createElement('div');d.id='gsBox';d.className='gsb';
-  d.innerHTML=`<section><h3>Graphics</h3><label>Quality <select id="gsQ">${Object.entries(QP).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select></label><label>Field of view <input type="range" id="gsF" min="45" max="95" step="1"><b id="gsFv"></b></label><label class="ck"><input type="checkbox" id="gsFps"> Show FPS counter</label><label class="ck"><input type="checkbox" id="gsSh"> Camera shake</label><small>Low gives the most frames on older PCs. Ultra adds sharper shadows and a longer view.</small></section>
+  d.innerHTML=`<section><h3>Graphics</h3><label>Quality <select id="gsQ">${Object.entries(QP).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select></label><label>Field of view <input type="range" id="gsF" min="45" max="95" step="1"><b id="gsFv"></b></label><label class="ck"><input type="checkbox" id="gsFps"> Show FPS counter</label><label class="ck"><input type="checkbox" id="gsSh"> Camera shake</label><small>Auto keeps the game smooth on phones and tablets by adjusting sharpness and shadows. Low gives the most frames on older PCs. Ultra adds sharper shadows and a longer view.</small></section>
   <section><h3>Controls</h3><label>Mouse sensitivity <input type="range" id="gsS" min="0.3" max="3" step="0.05"><b id="gsSv"></b></label><label class="ck"><input type="checkbox" id="gsI"> Invert mouse Y</label><p id="gsPad" class="note">Controller: plug one in and press any button.</p><button class="ghost" id="gsPadHelp">Controller layout</button></section>
   <section><h3>Audio</h3><label>Music <input type="range" id="gsM" min="0" max="100" step="1"><b id="gsMv"></b></label><small>Master volume is above. Music plays softer while you work.</small><button class="ghost" id="gsTut">Restart the tutorial</button></section>`;
   tg.insertBefore(d,tg.querySelector('#gameInfo'));const q=$('#gsQ'),F=$('#gsF'),S=$('#gsS'),M=$('#gsM');q.value=GS.q;F.value=GS.fov;S.value=GS.sens;M.value=Math.round(GS.music*100);$('#gsFps').checked=GS.fps;$('#gsSh').checked=GS.shake;$('#gsI').checked=GS.inv;
@@ -2008,9 +2130,10 @@ function drawCareer(){const el=$('#tCar');if(!el)return;const r=rankOf(lvl),ni=R
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 // ---- guided tutorial for brand-new valleys
 const TUTS=[['Welcome to Dig Valley!','Walk around with W A S D and look with the mouse.'],['Climb into a machine','Walk up to your bulldozer and press E.'],['Start it up','Press Enter to start the engine.'],['Drive','W and S drive, A and D steer. Drive over to some dirt.'],['Move some dirt','Hold the left mouse button and move the mouse (or press N) to lower the blade, then push dirt around.'],['Find work','Press Esc to open the menu. Contracts and job offers pay the bills. Have a look, then close it.'],['Grab the chainsaw','Press E to get out, then press G. The saw pull-starts.'],['Fell a tree','Walk up to a tree and hold the left mouse button. Notch, back cut… timber!'],['Make logs','Hold the left mouse button at the yellow mark on the trunk to cut logs. Neighbors pay for log cabins.']];
+const TUTT=[['Welcome to Dig Valley!','Drag the left side of the screen to walk, and drag the right side to look around.'],['Climb into a machine','Walk up to your bulldozer and tap Use.'],['Start it up','Tap Engine to start it.'],['Drive','Use the left stick to drive and steer. Drive over to some dirt.'],['Move some dirt','Hold Blade down, then drive forward to push dirt around.'],['Find work','Tap Menu (top right). Contracts and job offers pay the bills. Have a look, then close it.'],['Grab the chainsaw','Tap Exit, then tap Saw. The saw pull-starts.'],['Fell a tree','Walk up to a tree and hold Cut. Notch, back cut… timber!'],['Make logs','Hold Cut at the yellow mark on the trunk to cut logs. Neighbors pay for log cabins.']];
 const TUT={on:false,i:0,base:null,dist:0,lx:null,lz:null,work:0,menu:false};
 function tutStart(){if(mode=='join')return;let s=null;try{s=localStorage.getItem(SK+'-tut')}catch(e){}if(s=='done')return;if(s==null&&(xp>20||Object.keys(done).length))return;TUT.on=true;TUT.i=s?Math.min(TUTS.length-1,+s||0):0;tutDraw()}
-function tutDraw(){const e=$('#tut');if(!e)return;e.hidden=!TUT.on||!started;if(!TUT.on)return;const s=TUTS[TUT.i];e.querySelector('.tn').textContent=`TUTORIAL ${TUT.i+1}/${TUTS.length}`;e.querySelector('b').textContent=s[0];e.querySelector('p').textContent=s[1];e.querySelector('s').style.width=(TUT.i/TUTS.length*100)+'%'}
+function tutDraw(){const e=$('#tut');if(!e)return;e.hidden=!TUT.on||!started;if(!TUT.on)return;const s=(document.body.classList.contains('touch')?TUTT:TUTS)[TUT.i];e.querySelector('.tn').textContent=`TUTORIAL ${TUT.i+1}/${TUTS.length}`;e.querySelector('b').textContent=s[0];e.querySelector('p').textContent=s[1];e.querySelector('s').style.width=(TUT.i/TUTS.length*100)+'%'}
 function tutNext(){TUT.i++;TUT.base=null;TUT.dist=0;TUT.work=0;TUT.menu=false;sfx('click');if(TUT.i>=TUTS.length){TUT.on=false;try{localStorage.setItem(SK+'-tut','done')}catch(e){}ST('tut');bigBanner('TUTORIAL COMPLETE','You\'re ready to run your own earthworks company');money+=500;toast('Tutorial bonus +$500');tutDraw();return}try{localStorage.setItem(SK+'-tut',String(TUT.i))}catch(e){}tutDraw()}
 function tutStep(dt){const te=$('#tut');if(te&&TUT.on&&started){const h=menuOpen()||bigMapOpen();if(te.hidden!==h)te.hidden=h}if(!TUT.on||!started||mode=='join')return;const i=TUT.i,v=cur&&V[cur];if(TUT.base==null)TUT.base={trees:STATS.trees,wood};
   const me=cur?v:P;if(TUT.lx!=null)TUT.dist+=Math.min(2,Math.hypot(me.x-TUT.lx,me.z-TUT.lz));TUT.lx=me.x;TUT.lz=me.z;
