@@ -8,7 +8,7 @@ Dig, push and haul layered soil, clay and gravel with dozers, excavators, dump t
 
 **Full game:** buy it on itch.io: **[redstoneskew.itch.io/dig-valley](https://redstoneskew.itch.io/dig-valley)** ($24.99). Extract the zip and run **Dig Valley Tractor.exe**. The first time, Windows may show "Windows protected your PC": click **More info → Run anyway**.
 
-**Free demo:** play it in your browser at **[redstoneskew.itch.io/dig-valley-demo](https://redstoneskew.itch.io/dig-valley-demo)**, or download **[DigValley.zip](download/DigValley.zip)** (the demo), extract it and open `index.html`. The demo has the bulldozer and the first contract.
+**Free demo:** play it in your browser at **[redstoneskew.itch.io/dig-valley-demo](https://redstoneskew.itch.io/dig-valley-demo)**, or download **[DigValley.zip](download/DigValley.zip)** (the demo), extract it and open `index.html`. The demo has the bulldozer, the first contract and online multiplayer with other demo players.
 
 The full game updates itself: every time it starts it checks this repository for a newer version in `game/` and installs it.
 
